@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""Render {{DISPLAY}} with automation, a preset and saved state; see this product's README.
+
+Uses the selected Keel CLI and an already built product. Never builds, installs a plug-in or
+opens a device. A new output directory keeps each preview and its evidence together.
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main():
+    source = Path(__file__).resolve().parent
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--keel", required=True, type=Path, help="installed SDK's share/keel/tools/keel/keel.py")
+    parser.add_argument("--build-dir", type=Path, default=source / "build")
+    parser.add_argument("--config", choices=("Guarded", "Release"), default="Guarded")
+    parser.add_argument("--preset", type=Path, default=source / "presets/Init.keelpreset")
+    parser.add_argument("--out", type=Path, help="NEW directory (default: <build>/preview/<config>)")
+    parser.add_argument("--package", action="store_true", help="also package all Release bundles and the standalone app")
+    args = parser.parse_args()
+    cli, build, preset = args.keel.resolve(), args.build_dir.resolve(), args.preset.resolve()
+    output = args.out.resolve() if args.out else build / "preview" / args.config
+    if not cli.is_file():
+        parser.error("--keel must name the installed SDK's share/keel/tools/keel/keel.py")
+    if not preset.is_file():
+        parser.error(f"preset not found: {preset}")
+    if args.package and args.config != "Release":
+        parser.error("--package requires --config Release; build the Release targets first")
+
+    def invoke(command, *arguments, forward=()):
+        subprocess.run([sys.executable, str(cli), command, *map(str, arguments),
+                        "--build-dir", str(build), "--config", args.config, *map(str, forward)],
+                       cwd=source, check=True)
+
+    def write_json(path, value):
+        path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+    try:
+        output.mkdir(parents=True, exist_ok=False)
+        invoke("params", "export", "{{MODEL}}", "--format", "json", "--out", output / "parameters.json")
+        identity = json.loads((output / "parameters.json").read_text(encoding="utf-8"))
+        scene = json.loads((source / "scenarios/preview.json").read_text(encoding="utf-8"))
+        write_json(output / "scenario.json", scene)
+        if "{{KIND}}" == "effect":
+            # A deterministic, low-level signal makes the effect audible without external assets.
+            write_json(output / "input.json", {
+                "model": "keel.Noise", "sampleRate": scene["sampleRate"], "layout": "stereo",
+                "duration": scene["duration"], "controls": {"level": 0.125, "seed": 7}})
+            invoke("render", output / "input.json", "--out", output / "input.wav")
+        invoke("render", output / "scenario.json", "--out", output / "preview.wav",
+               forward=("--", "--load-state", preset, "--save-state", output / "state.json",
+                        "--stats-json", output / "stats.json"))
+        invoke("validate", "{{MODEL}}", "--cycles", "5", "--no-clap", "--no-vst3",
+               "--report", output / "validation")
+        if args.package:
+            required = [build / "plugins/Release" / (identity["name"] + ".clap"),
+                        build / "plugins/Release" / (identity["name"] + ".vst3"),
+                        build / "apps/Release" / ("{{KEBAB}}.exe" if os.name == "nt" else "{{KEBAB}}")]
+            if any(not path.exists() for path in required):
+                raise ValueError("packaging needs all Release plug-in and standalone targets; build them first")
+            invoke("package", identity["name"], "--app", "{{KEBAB}}", "--version", identity["version"],
+                   "--out", output / "package")
+        print(f"preview: {output / 'preview.wav'}")
+        print("Validation is partial: format validators, real DAWs, editors and hardware were not exercised.")
+        return 0
+    except FileExistsError:
+        print(f"preview: choose a NEW --out directory; {output} already exists", file=sys.stderr)
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(f"preview: {error}; partial output may remain in {output}", file=sys.stderr)
+    except KeyboardInterrupt:
+        return 130
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

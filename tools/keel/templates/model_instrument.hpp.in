@@ -1,0 +1,112 @@
+#pragma once
+
+#include <keel/audio/buffer.hpp>
+#include <keel/base/result.hpp>
+#include <keel/base/roles.hpp>
+#include <keel/base/types.hpp>
+#include <keel/dsp/oscillator.hpp>
+#include <keel/events/event.hpp>
+#include <keel/mod/matrix.hpp>
+#include <keel/mod/runtime.hpp>
+#include <keel/params/id.hpp>
+#include <keel/params/pipeline.hpp>
+#include <keel/params/table.hpp>
+#include <keel/presets/library.hpp>
+#include <keel/processor/model.hpp>
+#include <keel/processor/state_context.hpp>
+#include <keel/state/tree.hpp>
+
+#include <cstdint>
+#include <memory>
+#include <span>
+#include <vector>
+
+// {{DISPLAY}}: an instrument scaffolded by `keel new` (docs/TOOLING.md). Eight voices, each a
+// band-limited oscillator ("{{SNAKE}}.waveform") with a linear attack/release envelope
+// ("{{SNAKE}}.attack", "{{SNAKE}}.release" in ms), summed and scaled by "{{SNAKE}}.level" (a
+// per-sample lane). A modulation matrix (docs/MODULATION.md) with one LFO moves the level: the
+// runtime writes into the parameter pipeline at every control tick and the level lane carries the
+// result. Note events are applied at their frame (Block::forEachSegment), control-rate parameters
+// on the absolute control grid (docs/REALTIME_SAFETY.md RS-12b), so a render is identical for
+// every block plan; the test checks that. The matrix travels in the state, and so in presets
+// (docs/PRESETS.md). For a larger instrument, keel::voices (allocation, stealing, per-voice
+// modulation) replaces the voice array here; examples/poly_synth shows it.
+
+namespace {{NAMESPACE}} {
+
+using Frames = keel::base::Frames;
+
+class {{NAME}} : public keel::processor::ModelBase {
+public:
+    static constexpr keel::params::Id kLevelId = keel::params::Id::of("{{SNAKE}}.level");
+    static constexpr keel::params::Id kWaveformId = keel::params::Id::of("{{SNAKE}}.waveform");
+    static constexpr keel::params::Id kAttackId = keel::params::Id::of("{{SNAKE}}.attack");
+    static constexpr keel::params::Id kReleaseId = keel::params::Id::of("{{SNAKE}}.release");
+    static constexpr Frames kControlInterval = 32;
+    static constexpr std::uint32_t kVoices = 8;
+    static constexpr std::uint32_t kLfo = 0; ///< matrix source index of the built-in LFO
+
+    {{NAME}}();
+
+    /// The parameter table (built once, at first use, on the calling thread).
+    [[nodiscard]] static const keel::params::Table& table();
+    [[nodiscard]] static const keel::processor::Spec& spec();
+    /// The factory presets embedded in the library (presets/, a `keel embed` table; docs/PRESETS.md):
+    /// the editor's bar, the hosts' browsers and `--preset <name>` read them from here.
+    [[nodiscard]] static std::span<const keel::presets::FactoryPreset> factoryPresets();
+
+    [[nodiscard]] keel::base::Status configure(const keel::processor::Configure& configure);
+    void reset() noexcept;
+    void prepareBlock(keel::processor::Block& block) noexcept;
+    void modulate(const keel::params::Tick& tick, keel::params::ModulationInput& input) noexcept;
+    [[nodiscard]] keel::processor::ProcessStatus process(keel::processor::Block& block) noexcept;
+    void save(keel::state::Tree& tree, keel::processor::StateContext context) const;
+    [[nodiscard]] keel::base::Status load(const keel::state::Tree& tree, keel::processor::StateContext context);
+
+    /// The modulation matrix (Control): edit it, then commitMatrix() publishes a new plan.
+    [[nodiscard]] keel::mod::Matrix& matrix() noexcept { return matrix_; }
+    [[nodiscard]] keel::base::Status commitMatrix();
+    [[nodiscard]] double sampleRate() const noexcept { return sampleRate_; }
+    [[nodiscard]] std::uint32_t activeVoices() const noexcept;
+
+private:
+    struct Voice {
+        keel::dsp::PolyBlepOscillator oscillator;
+        keel::events::NoteId note;
+        float envelope = 0.0f;
+        float velocity = 0.0f;
+        std::uint32_t started = 0; ///< allocation order, for stealing the oldest
+        bool held = false;
+        bool active = false;
+    };
+
+    [[nodiscard]] static std::vector<keel::mod::SourceSpec> defaultSources();
+    void buildDefaultMatrix();
+    void noteOn(const keel::events::NoteId& note, float velocity) noexcept;
+    void noteOff(const keel::events::NoteId& note) noexcept;
+    void choke(const keel::events::NoteId& note) noexcept;
+    void applyControls(float waveform, float attackMs, float releaseMs) noexcept;
+
+    double sampleRate_ = 48000.0;
+    keel::base::NonRealtime nrt_;
+    keel::mod::Matrix matrix_;
+    std::unique_ptr<keel::mod::Runtime> runtime_;
+    Voice voices_[kVoices];
+    float attackStep_ = 0.001f;   ///< envelope increment per frame while held
+    float releaseStep_ = 0.0001f; ///< envelope decrement per frame after release
+    std::uint32_t counter_ = 0;
+    std::vector<float> levelDb_; ///< the level lane rendered for the block, in dB
+    std::uint32_t levelIndex_ = 0;
+    std::uint32_t waveformIndex_ = 0;
+    std::uint32_t attackIndex_ = 0;
+    std::uint32_t releaseIndex_ = 0;
+};
+
+static_assert(keel::processor::Model<{{NAME}}>);
+static_assert(keel::processor::ModulatingModel<{{NAME}}>);
+static_assert(keel::processor::BlockPreparingModel<{{NAME}}>);
+
+/// Registers "{{MODEL}}" with the render registry (keel-render; keel validate, profile, trace).
+void register{{NAME}}();
+
+} // namespace {{NAMESPACE}}

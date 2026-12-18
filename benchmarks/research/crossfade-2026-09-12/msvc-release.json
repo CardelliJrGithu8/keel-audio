@@ -1,0 +1,18 @@
+{
+  "keel_bench": 1,
+  "timestamp": 1789218203,
+  "compiler": "msvc",
+  "configuration": "Release",
+  "cpu": { "vendor": "GenuineIntel", "logical_cores": 32, "avx2": true, "fma": true, "avx512f": false, "neon": false },
+  "pinned_mask": "0xffff",
+  "results": [
+    { "name": "sampler_crossfade_native_mono_1_voice", "calls": 153520, "samples": 9595, "batch": 16, "min_ns": 1425.00, "median_ns": 1625.00, "p90_ns": 1675.00, "p99_ns": 1831.25, "max_ns": 9068.75, "mean_ns": 1628.58, "cycles": 3940.0, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 3.1738, "ns_per_item": 0.0000, "budget_percent": 0.01523, "allocations": null },
+    { "name": "sampler_crossfade_native_mono_8_voices", "calls": 20270, "samples": 10135, "batch": 2, "min_ns": 10850.00, "median_ns": 12250.00, "p90_ns": 12600.00, "p99_ns": 14400.00, "max_ns": 64600.00, "mean_ns": 12334.62, "cycles": 29841.4, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 23.9258, "ns_per_item": 0.0000, "budget_percent": 0.11484, "allocations": null },
+    { "name": "sampler_crossfade_pitched_mono_1_voice", "calls": 1815, "samples": 1815, "batch": 1, "min_ns": 122900.00, "median_ns": 135600.00, "p90_ns": 144500.00, "p99_ns": 165900.00, "max_ns": 338800.00, "mean_ns": 137781.65, "cycles": 333323.9, "frames": 512, "sample_rate": 44100.0, "items": 0, "ns_per_frame": 264.8438, "ns_per_item": 0.0000, "budget_percent": 1.16796, "allocations": null },
+    { "name": "sampler_crossfade_pitched_mono_8_voices", "calls": 221, "samples": 221, "batch": 1, "min_ns": 1016400.00, "median_ns": 1131500.00, "p90_ns": 1164000.00, "p99_ns": 1217100.00, "max_ns": 1319300.00, "mean_ns": 1133152.94, "cycles": 2741322.0, "frames": 512, "sample_rate": 44100.0, "items": 0, "ns_per_frame": 2209.9609, "ns_per_item": 0.0000, "budget_percent": 9.74593, "allocations": null },
+    { "name": "sampler_native_mono_1_voice", "calls": 213184, "samples": 6662, "batch": 32, "min_ns": 1034.38, "median_ns": 1162.50, "p90_ns": 1190.62, "p99_ns": 1284.38, "max_ns": 40621.88, "mean_ns": 1172.75, "cycles": 2837.1, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 2.2705, "ns_per_item": 0.0000, "budget_percent": 0.01090, "allocations": null },
+    { "name": "sampler_native_mono_8_voices", "calls": 29712, "samples": 7428, "batch": 4, "min_ns": 7500.00, "median_ns": 8425.00, "p90_ns": 8450.00, "p99_ns": 9000.00, "max_ns": 34350.00, "mean_ns": 8414.14, "cycles": 20355.9, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 16.4551, "ns_per_item": 0.0000, "budget_percent": 0.07898, "allocations": null },
+    { "name": "sampler_pitched_mono_1_voice", "calls": 1839, "samples": 1839, "batch": 1, "min_ns": 116900.00, "median_ns": 133500.00, "p90_ns": 142600.00, "p99_ns": 168600.00, "max_ns": 255400.00, "mean_ns": 135971.62, "cycles": 328946.0, "frames": 512, "sample_rate": 44100.0, "items": 0, "ns_per_frame": 260.7422, "ns_per_item": 0.0000, "budget_percent": 1.14987, "allocations": null },
+    { "name": "sampler_pitched_mono_8_voices", "calls": 218, "samples": 218, "batch": 1, "min_ns": 971100.00, "median_ns": 1162000.00, "p90_ns": 1195700.00, "p99_ns": 1326500.00, "max_ns": 1739200.00, "mean_ns": 1150649.54, "cycles": 2783634.4, "frames": 512, "sample_rate": 44100.0, "items": 0, "ns_per_frame": 2269.5312, "ns_per_item": 0.0000, "budget_percent": 10.00863, "allocations": null }
+  ]
+}

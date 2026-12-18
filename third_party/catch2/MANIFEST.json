@@ -1,0 +1,24 @@
+{
+  "name": "Catch2",
+  "version": "3.7.1",
+  "upstream": "https://github.com/catchorg/Catch2",
+  "source": "https://github.com/catchorg/Catch2/archive/refs/tags/v3.7.1.tar.gz",
+  "sha256": "c991b247a1a0d7bb9c39aa35faf0fe9e19764213f28ffba3109388e62ee0269c",
+  "license": "BSL-1.0",
+  "license_file": "LICENSE.txt",
+  "ships": false,
+  "used_by": "test executables only (ported Substrate tests); never linked into shipped products",
+  "removed": [
+    "docs",
+    "tests",
+    "examples",
+    "fuzzing",
+    "tools",
+    ".github",
+    ".bazelci",
+    ".conan",
+    "data"
+  ],
+  "patches": [],
+  "vendored": "2026-09-03"
+}

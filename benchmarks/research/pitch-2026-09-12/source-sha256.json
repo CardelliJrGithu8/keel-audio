@@ -1,0 +1,13 @@
+{
+  "keel/sampler/include/keel/sampler/stream_sampler.hpp": "e814c8392dbf82bf556d72187e9fe4bd5c16575deb315e35ec1f5a57a169d7ad",
+  "keel/sampler/src/stream_sampler.cpp": "1d8b7f97f489fc53868f328e08d6c32367e2e9b912748e0624983c9e36540de2",
+  "keel/sampler/tests/pitched_sampler_test.cpp": "2934fbf65067a39498d91d8344b1cb01fc07cb72700b646777927f2d2603e946",
+  "keel/sampler/bench/pitched_sampler_bench.cpp": "0a4db705073efdfa2b25409f93330d626c1972a6044743368bfa966cb8109b52",
+  "keel/dsp/include/keel/dsp/rate_converter.hpp": "f2c2678a0ce7f9ee5e3c4c79e35feb127de5306e943e8a09be5e712116a74497",
+  "keel/dsp/include/keel/dsp/rate_conversion_plan.hpp": "8515ea8bbbaea491318596081f4ffad6e2ff5b6783f46657e172299a7240e7a1",
+  "keel/dsp/src/rate_conversion_plan.cpp": "4277d0ab0d0f107795526ec7cd233ccb4f928f37b37335206a6c877cea9bc792",
+  "keel/dsp/tests/rate_converter_test.cpp": "19faf451076f6de91f39a9ed532af863b5924cd63a4c689f509c9db45d3a1172",
+  "examples/pitched_sampler/main.cpp": "0407c7abe55f402d4d0d95e804216a27eed12ae761373bd1ea96d8f02a197d52",
+  "examples/pitched_sampler/CMakeLists.txt": "5e3d5731fd59e37d43c70463d909f44df9e428c0de60f6fd02e79c44910f601d",
+  "scripts/sdk_smoke.py": "dbdb8ddaaef84780268db8df3273fcf47f962b7f79c4197f5354f74b842b4e5e"
+}

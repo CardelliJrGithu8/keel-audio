@@ -1,0 +1,76 @@
+// {{DISPLAY}}: cost per frame through the processor::Instance (pipeline, lanes, events and
+// segments included) with every voice held, and a note storm. Compare runs with `keel bench --compare`.
+
+#include <{{SNAKE}}/{{SNAKE}}.hpp>
+
+#include <keel/bench/bench.hpp>
+#include <keel/events/event.hpp>
+#include <keel/processor/instance.hpp>
+#include <keel/processor/testing/host.hpp>
+#include <keel/rt/denormals.hpp>
+
+using namespace keel;
+using {{NAMESPACE}}::{{NAME}};
+
+namespace {
+
+constexpr double kRate = 48000.0;
+constexpr base::Frames kFrames = 512;
+
+events::NoteId note(std::int16_t key) {
+    events::NoteId n;
+    n.port = 0;
+    n.channel = 0;
+    n.key = key;
+    return n;
+}
+
+struct Rig {
+    base::NonRealtime nrt;
+    processor::HostLink link;
+    processor::testing::Host host;
+    base::SamplePosition position = 0;
+
+    Rig() : host(nrt, processor::Instance::create<{{NAME}}>(nrt, link), 1024) {
+        static_cast<void>(host.configure(kRate, kFrames, audio::ChannelLayout::stereo()));
+    }
+
+    void hold(std::uint32_t voices) {
+        for (std::uint32_t v = 0; v < voices; ++v) {
+            static_cast<void>(host.eventsIn().push(events::Event::makeNoteOn(0, note(static_cast<std::int16_t>(36 + v)), 0.8f)));
+        }
+        static_cast<void>(host.process(kFrames, position));
+        position += kFrames;
+    }
+};
+
+} // namespace
+
+KEEL_BENCH({{SNAKE}}_all_voices_512) {
+    rt::DenormalGuard denormals;
+    Rig rig;
+    rig.hold({{NAME}}::kVoices);
+    state.setFrames(kFrames).setSampleRate(kRate).setItems({{NAME}}::kVoices);
+    state.measure([&]() noexcept {
+        static_cast<void>(rig.host.process(kFrames, rig.position));
+        rig.position += kFrames;
+        bench::doNotOptimize(rig.host.output().data(0)[kFrames - 1]);
+    });
+}
+
+KEEL_BENCH({{SNAKE}}_note_storm_32_per_block) {
+    rt::DenormalGuard denormals;
+    Rig rig;
+    std::int16_t key = 36;
+    state.setFrames(kFrames).setSampleRate(kRate).setItems(32);
+    state.measure([&]() noexcept {
+        for (int i = 0; i < 32; ++i) {
+            static_cast<void>(rig.host.eventsIn().push(events::Event::makeNoteOn(static_cast<base::Frames>(i * 8), note(key), 0.8f)));
+            static_cast<void>(rig.host.eventsIn().push(events::Event::makeNoteOff(static_cast<base::Frames>(i * 8 + 4), note(key), 0.5f)));
+            key = static_cast<std::int16_t>(key >= 96 ? 36 : key + 1);
+        }
+        static_cast<void>(rig.host.process(kFrames, rig.position));
+        rig.position += kFrames;
+        bench::doNotOptimize(rig.host.output().data(0)[kFrames - 1]);
+    });
+}

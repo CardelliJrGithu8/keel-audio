@@ -1,0 +1,13 @@
+{
+  "model": "{{MODEL}}",
+  "sampleRate": 48000,
+  "maxFrames": 512,
+  "layout": "stereo",
+  "duration": 1.0,
+  "blocks": {"kind": "sequence", "sizes": [1, 7, 64, 0, 257, 512]},
+  "inputs": {"main": "input.wav"},
+  "automation": [
+    {"param": "{{SNAKE}}.gain", "points": [[0.0, -3.0], [0.21, -6.0], [0.61, -12.0]]},
+    {"param": "{{SNAKE}}.tone", "points": [[0.0, 8000.0], [0.43, 2000.0]]}
+  ]
+}

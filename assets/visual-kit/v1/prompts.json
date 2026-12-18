@@ -1,0 +1,22 @@
+{
+  "generator": "OpenAI built-in imagegen",
+  "date": "2026-10-12",
+  "prompts": [
+    {
+      "asset": "graphite",
+      "prompt": "Use case: product-mockup. Asset type: production bitmap knob cap for KEEL native audio plugin UI. Create ONE centered front-facing circular 3D knob body, orthographic top view, perfectly round silhouette, substantial knurled graphite-black anodized aluminium outer grip, gently convex satin charcoal inner face, concentric precision-machined rings and restrained silver bevel. Physically convincing shallow depth and material detail. Fixed studio light from upper left, subtle self-shadow only. The whole knob occupies exactly about 80 percent of a square canvas with generous equal transparent margins; exact center, no perspective tilt. The face is rotationally symmetric. Absolutely NO value pointer, notch, line, tick marks, dial scale, numbers, text, logo, screws, base panel or decorative glow: KEEL draws live indicators separately. Smooth clean antialiased boundary. Genuine transparent background including corners and all margins, no checkerboard artwork, no surrounding ground shadow. This will be scaled to 48-128 logical pixels so prioritize a clean readable shape."
+    },
+    {
+      "asset": "ivory",
+      "prompt": "Production bitmap asset for a native audio-plugin UI: ONE centered perfectly circular 3D ivory ceramic knob cap, orthographic straight top view, no perspective. Warm porcelain satin inner face with very subtle concentric shaping, rounded bevel and restrained champagne aluminium outer rim, tactile closely spaced fine ribs on the outer grip. Physically convincing shallow depth; fixed upper-left studio light. The body occupies about 80 percent of a square canvas with equal generous transparent margins, precisely centered. Rotationally symmetric face. NO pointer, notch, dial scale, line, numbers, text, logo, screws, base panel, decorative glow or surrounding ground shadow. Native code will paint the live value pointer. Clean antialiased silhouette, readable when scaled to 48-128 logical pixels. Genuine transparent background including corners and margins; no checkerboard artwork."
+    },
+    {
+      "asset": "teal",
+      "prompt": "Production bitmap asset for a native audio-plugin UI: ONE centered perfectly circular 3D deep teal enamel knob cap, orthographic straight top view, no perspective. Rich deep petrol teal convex enamel face, subtle concentric machining under translucent enamel, rounded bevel, dark gunmetal finely ribbed outer grip with small restrained silver rim. Physically convincing shallow depth, fixed upper-left studio light, understated luxury synth hardware aesthetic. Body occupies about 80 percent of a square canvas with equal generous transparent margins, precisely centered, rotationally symmetric face. NO pointer, notch, dial scale, line, numbers, text, logo, screws, base panel or decorative glow. Native code paints a live value pointer. Clean antialiased boundary, readable scaled to 48-128 logical pixels. Genuine transparent background including corners and margins, no checkerboard artwork, no surrounding ground shadow."
+    },
+    {
+      "asset": "panel",
+      "prompt": "Production material texture for a native audio plugin editor panel. A square, flat, orthographic closeup of premium dark graphite anodized aluminium with extremely fine horizontal brushed grain, subtle charcoal variation, uniform restrained lighting. Entire canvas is material only, edge to edge. Low contrast to sit underneath readable UI controls and labels. No objects, knobs, buttons, typography, logos, seams, borders, corners, screws, highlights, vignette, cast shadows or perspective. Keep it calm and very dark, medium gray grain only barely visible, no dramatic scratches. Opaque background. This material will be cropped to rectangular panels by native UI code; no need to tile."
+    }
+  ]
+}

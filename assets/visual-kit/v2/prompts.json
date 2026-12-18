@@ -1,0 +1,42 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-10-14",
+  "prompts": [
+    {
+      "id": "copper",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: original bitmap material for KEEL audio-framework native controls. A single precision-machined round audio-control knob cap, straight-on orthographic top view, perfectly circular silhouette. Warm satin copper knurled outer rim, matte charcoal ceramic center, subtle concentric lathe sheen, premium physical depth, soft fixed studio light from upper left. Actual transparent background. Center it in a square frame, body occupies about 80 percent, generous clear border. No pointer, stripe, dot, numbers, scale, letters, screws, surrounding panel, logos or watermark. No perspective tilt, no elliptical shape, no second object.",
+      "source_path": "C:\\Users\\profe\\.codex\\generated_images\\01a07947-231a-7821-a2b7-a91b8b1785f0\\exec-860b7e37-85d0-41be-9889-84ebdb794e94.png"
+    },
+    {
+      "id": "amethyst",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: original bitmap material for KEEL audio-framework native controls. A single round frosted-amethyst glass audio-control knob cap, straight-on orthographic top view, perfectly circular silhouette. Soft translucent violet glass face with understated inner depth, silky frosted perimeter and thin smoked-metal rim, carefully controlled highlights, soft fixed upper-left studio light. Actual transparent background. Center it in a square frame, body occupies about 80 percent, generous clear border. Physically refined material texture, understated professional instrument hardware. No pointer, stripe, dot, numbers, scale, text, logo, surrounding panel or watermark. No perspective tilt or ellipse.",
+      "source_path": "C:\\Users\\profe\\.codex\\generated_images\\01a07947-231a-7821-a2b7-a91b8b1785f0\\exec-c20fa035-1846-49a3-ad1c-81f00f4af42c.png"
+    },
+    {
+      "id": "cobalt",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: original bitmap material for KEEL audio-framework native controls. A single round satin cobalt-blue anodized aluminum audio-control knob cap, straight-on orthographic top view, perfectly circular silhouette. Deep blue machined face, subtle radial lathe finish, delicately beveled brushed metal edge, tactile precision hardware, soft fixed studio light from upper left. Actual transparent background. Center it in a square frame, body occupies about 80 percent, generous clear border. No pointer, stripes, dots, numbers, scale, letters, logo, surrounding panel or watermark. No perspective tilt or ellipse.",
+      "source_path": "C:\\Users\\profe\\.codex\\generated_images\\01a07947-231a-7821-a2b7-a91b8b1785f0\\exec-1bfad533-b38b-40d3-8b54-19a2f74171b8.png"
+    },
+    {
+      "id": "midnight",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: original bitmap material for KEEL audio-framework native controls. A square, full-bleed material texture for a professional audio plugin panel. Midnight navy blue fine brushed metal with a subtle soft ceramic coating, very fine horizontal grain, uniform flat gentle illumination, restrained luxurious studio hardware character. Even detail across the whole frame. Low visual contrast so native labels and controls can sit on a subtly composited texture. No objects, knobs, frames, screws, seams, vignette, large bright streaks, letters, symbols, logos or watermark. Orthographic material swatch only.",
+      "source_path": "C:\\Users\\profe\\.codex\\generated_images\\01a07947-231a-7821-a2b7-a91b8b1785f0\\exec-4c0d021d-1822-4cc6-896c-d12dfe387166.png"
+    },
+    {
+      "id": "ivory",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: original bitmap material for KEEL audio-framework native controls. A square, full-bleed warm ivory material texture for a professional audio plugin panel. Refined off-white paper-linen composite, incredibly fine woven fibers, tactile and elegant but understated, uniform flat gentle illumination, even detail across the entire frame. Low contrast texture, no visible large repeating pattern, no vignette, stains, objects, knobs, borders, seams, letters, symbols, logos or watermark. Orthographic material swatch only.",
+      "source_path": "C:\\Users\\profe\\.codex\\generated_images\\01a07947-231a-7821-a2b7-a91b8b1785f0\\exec-e1a98cea-169f-4341-952d-db321e55f7d2.png"
+    },
+    {
+      "id": "thumb",
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: original bitmap material for KEEL audio-framework native controls. A single compact horizontal fader thumb cap for a professional audio mixing console, straight-on orthographic top view. A wide horizontal rounded rectangle about 2.3 to 1 aspect ratio, polished chrome beveled perimeter, satin graphite top face, one small central vertical ivory grip groove. Subtle premium physical depth with fixed upper-left studio light. Centered in a square frame, long dimension about 80 percent of frame, generous clear space. Actual transparent background. No underlying track, scale, numbers, letters, branding, surrounding console, drop shadow on an opaque plane, perspective tilt or watermark.",
+      "source_path": "C:\\Users\\profe\\.codex\\generated_images\\01a07947-231a-7821-a2b7-a91b8b1785f0\\exec-0b04edd3-7d4d-4a0b-af37-75536306148f.png"
+    }
+  ]
+}

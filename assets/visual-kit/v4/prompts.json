@@ -1,0 +1,26 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-11-06",
+  "prompts": [
+    {
+      "id": "jade",
+      "transparent": true,
+      "prompt": "Create a production-ready decorative knob-cap bitmap for an original professional audio-plugin UI. A single perfectly circular 3D knob cap seen orthographically straight from above, precisely centered, isolated on a genuinely transparent background. Deep jade-green glazed ceramic top with subtle translucent mineral depth, a softly domed satin-gloss surface, a thin restrained champagne-metal bevel, finely fluted jade perimeter. Premium contemporary hi-fi instrument hardware, tactile and beautifully modeled, highly refined rather than fantasy. Fixed large soft studio light from upper left, delicate self-shading within the circular silhouette. No cast shadow outside the object. No perspective tilt; exact circular symmetry. The cap fills about 76 percent of a square canvas, leaving generous clear transparent padding. Absolutely no pointer, notch, tick marks, dial scale, value arc, numbers, text, logo, screws, cables, surrounding panel or ground plane. The application adds all moving indicators itself. Crisp antialiased silhouette with real transparent alpha, no checkerboard baked in. Square 1536 by 1536 composition."
+    },
+    {
+      "id": "ruby",
+      "transparent": true,
+      "prompt": "Make a shippable decorative bitmap knob cap for an original high-end audio-plugin interface: one centered circular knob viewed exactly straight down in orthographic projection, isolated on real transparent alpha. Rich wine-red ruby lacquer over machined metal, gently concave smooth face with elegant radial sheen and a restrained black-nickel outer chamfer, tiny precise perimeter knurling. It should feel like luxurious physical studio equipment, substantial and three dimensional, with upper-left fixed softbox lighting and controlled deep lower-right reflections. Perfect circular silhouette, no perspective ellipse. Keep every shadow and reflection within the object's silhouette; no external shadow or background. Knob diameter about 76 percent of square canvas. No pointer or index, no notch, no ticks, no scale, no value ring, no writing, no brand, no screws, no other objects. We will draw the real state and pointer in native code. Crisp clean alpha edges, no baked checkerboard, 1536 by 1536 square."
+    },
+    {
+      "id": "nocturne",
+      "transparent": false,
+      "prompt": "Create an exquisite flat decorative material sheet for the background of an original professional audio-plugin editor. Square full-bleed material, no frame and no controls. Nearly black petrol-blue anodized metal with ultra-fine horizontal brushed grain and very low contrast sculptural flowing contours, like broad topographic ribbons pressed subtly into metal. Restrained cool cyan edge reflections and a distant muted indigo undertone, sophisticated calm studio mood. Wide quiet areas for overlays, even exposure and subtle texture, no hotspot, no central subject. Viewed orthographically perpendicular to the sheet; no perspective or photographed desk. This is a decorative background texture, not a finished interface and not required to tile. No text, symbols, knobs, buttons, LEDs, meters, grid, screws, logo, border or labels. Opaque, square 1536 by 1536 image."
+    },
+    {
+      "id": "chalk",
+      "transparent": false,
+      "prompt": "Create a premium light material sheet for the background of an original audio-plugin interface: full-bleed warm off-white chalk porcelain and very pale limestone, with delicate ceramic micrograin and sparse soft mineral clouding. Sophisticated Scandinavian studio-instrument finish, tactile but calm, almost uniform with just enough material depth. Soft diffuse even studio illumination, no specular hotspot, no vignette, no framed card. Orthographic flat sheet, no perspective. Keep all pattern extremely low contrast so native dark text can be placed on separate opaque surfaces. A decorative material texture, not a finished UI; no claim of seamless tiling. No controls, knobs, screws, lettering, numerals, logo, icons, border, dividing lines or additional objects. Opaque square 1536 by 1536."
+    }
+  ]
+}

@@ -1,0 +1,536 @@
+{
+  "schema": 1,
+  "report": "design-asset-budget",
+  "kit": "material-kit-03",
+  "inputs": {
+    "manifest": "assets/visual-kit/v3/manifest.json",
+    "manifest_sha256": "b52c2765b69ac72e43860c3edcf92a6034a659bed4badade5a2f9f508b92871b",
+    "recipes": "assets/visual-kit/v3/design-recipes.json",
+    "recipes_sha256": "1b8545b237d24a95fa2340f300811d3beb438b9504cccdaaee7abfb0979be9e8"
+  },
+  "configuration": {
+    "runtime_side": 256,
+    "body_ratio": 0.74,
+    "knob_dips": [
+      48,
+      88,
+      128
+    ],
+    "scales": [
+      100,
+      150,
+      200
+    ],
+    "max_original_side": 4096,
+    "max_registered_side": 2048,
+    "atlas_side": 2048,
+    "max_assets": 256,
+    "max_prepared_bytes": 16777216,
+    "max_decoded_bytes": 67108864
+  },
+  "preparation": "Control-thread estimate: decode full original to RGBA8, downsample full image; crop is draw metadata only. No images decoded or registered by this tool.",
+  "runtime_side_matches_manifest": true,
+  "assets": [
+    {
+      "id": "titanium",
+      "role": "knob",
+      "file": "knob-titanium-v3.png",
+      "source_sha256": "4e24562040ac7beea1ef392374d3db6968e09c6dc693f006c989fce260510855",
+      "source_pixels": [
+        1254,
+        1254
+      ],
+      "source_crop_pixels": [
+        111,
+        103,
+        1032,
+        1032
+      ],
+      "source_png_bytes": 1656337,
+      "decoded_rgba_bytes": 6290064,
+      "prepared_pixels": [
+        256,
+        256
+      ],
+      "prepared_rgba_bytes": 262144,
+      "crop_normalized": [
+        0.08851674641148326,
+        0.08213716108452951,
+        0.8229665071770335,
+        0.8229665071770335
+      ],
+      "effective_prepared_crop_pixels": [
+        210.67942583732057,
+        210.67942583732057
+      ]
+    },
+    {
+      "id": "walnut",
+      "role": "knob",
+      "file": "knob-walnut-v3.png",
+      "source_sha256": "fa990bc254ae5143d13c810124080f3fe931d9671cfd447f0207c4c2964c113d",
+      "source_pixels": [
+        1254,
+        1254
+      ],
+      "source_crop_pixels": [
+        70,
+        70,
+        1113,
+        1113
+      ],
+      "source_png_bytes": 2265288,
+      "decoded_rgba_bytes": 6290064,
+      "prepared_pixels": [
+        256,
+        256
+      ],
+      "prepared_rgba_bytes": 262144,
+      "crop_normalized": [
+        0.05582137161084529,
+        0.05582137161084529,
+        0.8875598086124402,
+        0.8875598086124402
+      ],
+      "effective_prepared_crop_pixels": [
+        227.2153110047847,
+        227.2153110047847
+      ]
+    },
+    {
+      "id": "amber",
+      "role": "knob",
+      "file": "knob-amber-v3.png",
+      "source_sha256": "70d4dd71ea455275472ce403be13d62d4108b7fa978c7904a742c6fd378cd89f",
+      "source_pixels": [
+        1254,
+        1254
+      ],
+      "source_crop_pixels": [
+        77,
+        75,
+        1101,
+        1101
+      ],
+      "source_png_bytes": 1663108,
+      "decoded_rgba_bytes": 6290064,
+      "prepared_pixels": [
+        256,
+        256
+      ],
+      "prepared_rgba_bytes": 262144,
+      "crop_normalized": [
+        0.06140350877192982,
+        0.05980861244019139,
+        0.8779904306220095,
+        0.8779904306220095
+      ],
+      "effective_prepared_crop_pixels": [
+        224.76555023923444,
+        224.76555023923444
+      ]
+    },
+    {
+      "id": "aurora",
+      "role": "panel",
+      "file": "panel-aurora-v3.png",
+      "source_sha256": "4682388bbe862391c47b402d2cb2d94b8abc819c449ca9e3a5041f4463d4a9c4",
+      "source_pixels": [
+        1254,
+        1254
+      ],
+      "source_crop_pixels": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "source_png_bytes": 2620959,
+      "decoded_rgba_bytes": 6290064,
+      "prepared_pixels": [
+        256,
+        256
+      ],
+      "prepared_rgba_bytes": 262144,
+      "crop_normalized": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "effective_prepared_crop_pixels": [
+        256.0,
+        256.0
+      ]
+    }
+  ],
+  "knob_resolution_estimates": [
+    {
+      "asset": "titanium",
+      "face_dip": 48,
+      "scale_percent": 100,
+      "body_device_pixels": 35.519999999999996,
+      "effective_crop_pixels": [
+        210.67942583732057,
+        210.67942583732057
+      ],
+      "crop_pixels_per_body_pixel": 5.931290141816458,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "titanium",
+      "face_dip": 48,
+      "scale_percent": 150,
+      "body_device_pixels": 53.28,
+      "effective_crop_pixels": [
+        210.67942583732057,
+        210.67942583732057
+      ],
+      "crop_pixels_per_body_pixel": 3.9541934278776383,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "titanium",
+      "face_dip": 48,
+      "scale_percent": 200,
+      "body_device_pixels": 71.03999999999999,
+      "effective_crop_pixels": [
+        210.67942583732057,
+        210.67942583732057
+      ],
+      "crop_pixels_per_body_pixel": 2.965645070908229,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "titanium",
+      "face_dip": 88,
+      "scale_percent": 100,
+      "body_device_pixels": 65.12,
+      "effective_crop_pixels": [
+        210.67942583732057,
+        210.67942583732057
+      ],
+      "crop_pixels_per_body_pixel": 3.235249168263522,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "titanium",
+      "face_dip": 88,
+      "scale_percent": 150,
+      "body_device_pixels": 97.67999999999999,
+      "effective_crop_pixels": [
+        210.67942583732057,
+        210.67942583732057
+      ],
+      "crop_pixels_per_body_pixel": 2.1568327788423485,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "titanium",
+      "face_dip": 88,
+      "scale_percent": 200,
+      "body_device_pixels": 130.24,
+      "effective_crop_pixels": [
+        210.67942583732057,
+        210.67942583732057
+      ],
+      "crop_pixels_per_body_pixel": 1.617624584131761,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "titanium",
+      "face_dip": 128,
+      "scale_percent": 100,
+      "body_device_pixels": 94.72,
+      "effective_crop_pixels": [
+        210.67942583732057,
+        210.67942583732057
+      ],
+      "crop_pixels_per_body_pixel": 2.2242338031811717,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "titanium",
+      "face_dip": 128,
+      "scale_percent": 150,
+      "body_device_pixels": 142.07999999999998,
+      "effective_crop_pixels": [
+        210.67942583732057,
+        210.67942583732057
+      ],
+      "crop_pixels_per_body_pixel": 1.4828225354541145,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "titanium",
+      "face_dip": 128,
+      "scale_percent": 200,
+      "body_device_pixels": 189.44,
+      "effective_crop_pixels": [
+        210.67942583732057,
+        210.67942583732057
+      ],
+      "crop_pixels_per_body_pixel": 1.1121169015905858,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "walnut",
+      "face_dip": 48,
+      "scale_percent": 100,
+      "body_device_pixels": 35.519999999999996,
+      "effective_crop_pixels": [
+        227.2153110047847,
+        227.2153110047847
+      ],
+      "crop_pixels_per_body_pixel": 6.396827449459029,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "walnut",
+      "face_dip": 48,
+      "scale_percent": 150,
+      "body_device_pixels": 53.28,
+      "effective_crop_pixels": [
+        227.2153110047847,
+        227.2153110047847
+      ],
+      "crop_pixels_per_body_pixel": 4.264551632972686,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "walnut",
+      "face_dip": 48,
+      "scale_percent": 200,
+      "body_device_pixels": 71.03999999999999,
+      "effective_crop_pixels": [
+        227.2153110047847,
+        227.2153110047847
+      ],
+      "crop_pixels_per_body_pixel": 3.1984137247295146,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "walnut",
+      "face_dip": 88,
+      "scale_percent": 100,
+      "body_device_pixels": 65.12,
+      "effective_crop_pixels": [
+        227.2153110047847,
+        227.2153110047847
+      ],
+      "crop_pixels_per_body_pixel": 3.4891786087958336,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "walnut",
+      "face_dip": 88,
+      "scale_percent": 150,
+      "body_device_pixels": 97.67999999999999,
+      "effective_crop_pixels": [
+        227.2153110047847,
+        227.2153110047847
+      ],
+      "crop_pixels_per_body_pixel": 2.326119072530556,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "walnut",
+      "face_dip": 88,
+      "scale_percent": 200,
+      "body_device_pixels": 130.24,
+      "effective_crop_pixels": [
+        227.2153110047847,
+        227.2153110047847
+      ],
+      "crop_pixels_per_body_pixel": 1.7445893043979168,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "walnut",
+      "face_dip": 128,
+      "scale_percent": 100,
+      "body_device_pixels": 94.72,
+      "effective_crop_pixels": [
+        227.2153110047847,
+        227.2153110047847
+      ],
+      "crop_pixels_per_body_pixel": 2.3988102935471356,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "walnut",
+      "face_dip": 128,
+      "scale_percent": 150,
+      "body_device_pixels": 142.07999999999998,
+      "effective_crop_pixels": [
+        227.2153110047847,
+        227.2153110047847
+      ],
+      "crop_pixels_per_body_pixel": 1.5992068623647573,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "walnut",
+      "face_dip": 128,
+      "scale_percent": 200,
+      "body_device_pixels": 189.44,
+      "effective_crop_pixels": [
+        227.2153110047847,
+        227.2153110047847
+      ],
+      "crop_pixels_per_body_pixel": 1.1994051467735678,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "amber",
+      "face_dip": 48,
+      "scale_percent": 100,
+      "body_device_pixels": 35.519999999999996,
+      "effective_crop_pixels": [
+        224.76555023923444,
+        224.76555023923444
+      ],
+      "crop_pixels_per_body_pixel": 6.327858959437908,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "amber",
+      "face_dip": 48,
+      "scale_percent": 150,
+      "body_device_pixels": 53.28,
+      "effective_crop_pixels": [
+        224.76555023923444,
+        224.76555023923444
+      ],
+      "crop_pixels_per_body_pixel": 4.218572639625271,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "amber",
+      "face_dip": 48,
+      "scale_percent": 200,
+      "body_device_pixels": 71.03999999999999,
+      "effective_crop_pixels": [
+        224.76555023923444,
+        224.76555023923444
+      ],
+      "crop_pixels_per_body_pixel": 3.163929479718954,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "amber",
+      "face_dip": 88,
+      "scale_percent": 100,
+      "body_device_pixels": 65.12,
+      "effective_crop_pixels": [
+        224.76555023923444,
+        224.76555023923444
+      ],
+      "crop_pixels_per_body_pixel": 3.451559432420676,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "amber",
+      "face_dip": 88,
+      "scale_percent": 150,
+      "body_device_pixels": 97.67999999999999,
+      "effective_crop_pixels": [
+        224.76555023923444,
+        224.76555023923444
+      ],
+      "crop_pixels_per_body_pixel": 2.3010396216137843,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "amber",
+      "face_dip": 88,
+      "scale_percent": 200,
+      "body_device_pixels": 130.24,
+      "effective_crop_pixels": [
+        224.76555023923444,
+        224.76555023923444
+      ],
+      "crop_pixels_per_body_pixel": 1.725779716210338,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "amber",
+      "face_dip": 128,
+      "scale_percent": 100,
+      "body_device_pixels": 94.72,
+      "effective_crop_pixels": [
+        224.76555023923444,
+        224.76555023923444
+      ],
+      "crop_pixels_per_body_pixel": 2.372947109789215,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "amber",
+      "face_dip": 128,
+      "scale_percent": 150,
+      "body_device_pixels": 142.07999999999998,
+      "effective_crop_pixels": [
+        224.76555023923444,
+        224.76555023923444
+      ],
+      "crop_pixels_per_body_pixel": 1.581964739859477,
+      "meets_sample_count_estimate": true
+    },
+    {
+      "asset": "amber",
+      "face_dip": 128,
+      "scale_percent": 200,
+      "body_device_pixels": 189.44,
+      "effective_crop_pixels": [
+        224.76555023923444,
+        224.76555023923444
+      ],
+      "crop_pixels_per_body_pixel": 1.1864735548946075,
+      "meets_sample_count_estimate": true
+    }
+  ],
+  "totals": {
+    "asset_count": 4,
+    "source_png_bytes": 8205692,
+    "all_originals_decoded_rgba_bytes": 25160256,
+    "prepared_rgba_bytes": 1048576,
+    "originals_plus_prepared_rgba_bytes": 26208832,
+    "combined_bytes_note": "If all originals and prepared copies coexist; not a measured peak. Decoder temporaries, object overhead and GPU copies excluded."
+  },
+  "single_atlas_estimate": {
+    "side": 2048,
+    "capacity_texels": 4194304,
+    "assumption": "Each manifest asset is prepared and registered once; controls reuse its ImageId. Other scene images are excluded.",
+    "capacity_rgba_bytes": 16777216,
+    "full_image_texels": 262144,
+    "area_fraction": 0.0625,
+    "necessary_constraints_met": true,
+    "sufficient_for_packing_or_residency": false,
+    "limitations": "Area/side/count checks only: no actual packing, fragmentation, padding, other scene resources, coverage atlas, renderer capacity or GPU residency proof."
+  },
+  "recipes": [
+    {
+      "id": "titanium-luxury",
+      "system": "luxury"
+    },
+    {
+      "id": "walnut-laboratory",
+      "system": "laboratory"
+    },
+    {
+      "id": "amber-classic",
+      "system": "classic"
+    }
+  ],
+  "within_configured_limits": true,
+  "limit_failures": [],
+  "resolution_warnings": [],
+  "runtime_qualified": false,
+  "limits": [
+    "Crop sample counts are geometric estimates, not perceptual sharpness or contrast evidence.",
+    "Oversampling does not guarantee visual quality; a smaller crop can need fewer samples than the full control face.",
+    "Recipes reserve geometry only; native state, input, labels, focus and high-contrast fallback still require native integration checks.",
+    "No native scene, renderer, accessibility, GPU, DAW or performance qualification is performed."
+  ]
+}

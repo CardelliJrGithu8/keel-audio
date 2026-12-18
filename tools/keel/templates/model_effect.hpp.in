@@ -1,0 +1,88 @@
+#pragma once
+
+#include <keel/audio/buffer.hpp>
+#include <keel/base/result.hpp>
+#include <keel/base/roles.hpp>
+#include <keel/base/types.hpp>
+#include <keel/dsp/filters.hpp>
+#include <keel/mod/matrix.hpp>
+#include <keel/mod/runtime.hpp>
+#include <keel/params/id.hpp>
+#include <keel/params/pipeline.hpp>
+#include <keel/params/table.hpp>
+#include <keel/presets/library.hpp>
+#include <keel/processor/model.hpp>
+#include <keel/processor/state_context.hpp>
+#include <keel/state/tree.hpp>
+
+#include <cstdint>
+#include <memory>
+#include <span>
+#include <vector>
+
+// {{DISPLAY}}: an audio effect scaffolded by `keel new` (docs/TOOLING.md). Per channel the input
+// passes a low-pass filter ("{{SNAKE}}.tone", control rate) and a gain ("{{SNAKE}}.gain", a
+// per-sample lane). A modulation matrix (docs/MODULATION.md) with one LFO sweeps the tone: the
+// runtime writes into the parameter pipeline at every control tick and the lanes the product
+// reads carry the result, so the signal path knows nothing about modulation. Control-rate
+// values are read on the absolute control grid (docs/REALTIME_SAFETY.md RS-12b), so a render is
+// identical for every block plan; the test checks that. The matrix travels in the state, and so
+// in presets (docs/PRESETS.md). Replace the signal path and the parameters; keep the rules.
+
+namespace {{NAMESPACE}} {
+
+using Frames = keel::base::Frames;
+
+class {{NAME}} : public keel::processor::ModelBase {
+public:
+    static constexpr keel::params::Id kGainId = keel::params::Id::of("{{SNAKE}}.gain");
+    static constexpr keel::params::Id kToneId = keel::params::Id::of("{{SNAKE}}.tone");
+    static constexpr Frames kControlInterval = 32;
+    static constexpr std::uint32_t kMaxChannels = 8;
+    static constexpr std::uint32_t kLfo = 0; ///< matrix source index of the built-in LFO
+
+    {{NAME}}();
+
+    /// The parameter table (built once, at first use, on the calling thread).
+    [[nodiscard]] static const keel::params::Table& table();
+    [[nodiscard]] static const keel::processor::Spec& spec();
+    /// The factory presets embedded in the library (presets/, a `keel embed` table; docs/PRESETS.md):
+    /// the editor's bar, the hosts' browsers and `--preset <name>` read them from here.
+    [[nodiscard]] static std::span<const keel::presets::FactoryPreset> factoryPresets();
+
+    [[nodiscard]] keel::base::Status configure(const keel::processor::Configure& configure);
+    void reset() noexcept;
+    void prepareBlock(keel::processor::Block& block) noexcept;
+    void modulate(const keel::params::Tick& tick, keel::params::ModulationInput& input) noexcept;
+    [[nodiscard]] keel::processor::ProcessStatus process(keel::processor::Block& block) noexcept;
+    void save(keel::state::Tree& tree, keel::processor::StateContext context) const;
+    [[nodiscard]] keel::base::Status load(const keel::state::Tree& tree, keel::processor::StateContext context);
+
+    /// The modulation matrix (Control): edit it, then commitMatrix() publishes a new plan.
+    [[nodiscard]] keel::mod::Matrix& matrix() noexcept { return matrix_; }
+    [[nodiscard]] keel::base::Status commitMatrix();
+    [[nodiscard]] double sampleRate() const noexcept { return sampleRate_; }
+
+private:
+    [[nodiscard]] static std::vector<keel::mod::SourceSpec> defaultSources();
+    void buildDefaultMatrix();
+    void setTone(float hz) noexcept;
+
+    double sampleRate_ = 48000.0;
+    keel::base::NonRealtime nrt_;
+    keel::mod::Matrix matrix_;
+    std::unique_ptr<keel::mod::Runtime> runtime_;
+    keel::dsp::Svf filters_[kMaxChannels];
+    std::vector<float> gainDb_; ///< the gain lane rendered for the block, in dB
+    std::uint32_t gainIndex_ = 0;
+    std::uint32_t toneIndex_ = 0;
+};
+
+static_assert(keel::processor::Model<{{NAME}}>);
+static_assert(keel::processor::ModulatingModel<{{NAME}}>);
+static_assert(keel::processor::BlockPreparingModel<{{NAME}}>);
+
+/// Registers "{{MODEL}}" with the render registry (keel-render; keel validate, profile, trace).
+void register{{NAME}}();
+
+} // namespace {{NAMESPACE}}

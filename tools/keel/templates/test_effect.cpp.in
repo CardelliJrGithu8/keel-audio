@@ -1,0 +1,186 @@
+// {{DISPLAY}}: conformance through the offline host (docs/TESTING.md). A valid, registered spec;
+// clean renders (no realtime violations, allocations or non-finite samples) that are identical
+// for every block plan; the gain parameter scales the output as specified.
+
+#include <{{SNAKE}}/{{SNAKE}}.hpp>
+
+#include <keel/dsp/conversions.hpp>
+#include <keel/presets/library.hpp>
+#include <keel/processor/instance.hpp>
+#include <keel/processor/spec.hpp>
+#include <keel/render/block_plan.hpp>
+#include <keel/render/golden.hpp>
+#include <keel/render/registry.hpp>
+#include <keel/render/renderer.hpp>
+#include <keel/render/timeline.hpp>
+#include <keel/testing/test.hpp>
+
+#include <cmath>
+#include <cstdio>
+#include <memory>
+#include <string>
+#include <vector>
+
+using namespace keel;
+using {{NAMESPACE}}::{{NAME}};
+
+namespace {
+
+constexpr double kRate = 48000.0;
+constexpr base::Frames kMax = 512;
+constexpr std::int64_t kFrames = 48000;
+
+struct Rig {
+    base::NonRealtime nrt;
+    processor::HostLink link;
+    std::unique_ptr<processor::Instance> instance;
+    processor::BusConfig buses[2];
+    bool ready = false;
+
+    explicit Rig(processor::RenderMode mode = processor::RenderMode::Offline)
+        : instance(processor::Instance::create<{{NAME}}>(nrt, link)),
+          buses{{audio::ChannelLayout::stereo(), true}, {audio::ChannelLayout::stereo(), true}} {
+        processor::Configure configure;
+        configure.sampleRate = kRate;
+        configure.maxFrames = kMax;
+        configure.buses = std::span<const processor::BusConfig>(buses, 2);
+        configure.mode = mode;
+        configure.nrt = &nrt;
+        // Evaluated unconditionally: KEEL_ASSERT compiles to nothing in Release builds.
+        ready = instance->configure(configure).ok() && instance->activate().ok();
+    }
+
+    [[nodiscard]] std::uint32_t index(params::Id id) const { return instance->parameters().indexOf(id).value_or(0); }
+};
+
+/// Deterministic noise at -12 dBFS peak: the same input for every render.
+render::AudioFile noise(std::int64_t frames) {
+    render::AudioFile file;
+    file.sampleRate = kRate;
+    file.resize(2, frames);
+    std::uint32_t state = 0x9E3779B9u;
+    for (std::vector<float>& channel : file.channels) {
+        for (float& sample : channel) {
+            state = state * 1664525u + 1013904223u;
+            sample = (static_cast<float>(state >> 8) / 16777216.0f) * 0.5f - 0.25f;
+        }
+    }
+    return file;
+}
+
+render::AudioFile renderWith(Rig& rig, const render::BlockPlan& plan, render::Timeline timeline,
+                             const render::AudioFile& input, render::RenderStats* statsOut = nullptr) {
+    timeline.sort();
+    render::RenderOptions options;
+    options.realtimeCheck = true;
+    render::AudioFile output;
+    render::RenderStats stats;
+    std::string error;
+    if (!rig.ready) {
+        std::printf("rig not ready: configure or activate failed\n");
+        return output;
+    }
+    if (!render::render(*rig.instance, plan, timeline, options, input, input.numFrames(), output, stats, error)) {
+        std::printf("render failed: %s\n", error.c_str());
+        return render::AudioFile{};
+    }
+    if (statsOut != nullptr) {
+        *statsOut = stats;
+    }
+    return output;
+}
+
+float rms(const std::vector<float>& samples, std::size_t from) {
+    double sum = 0.0;
+    for (std::size_t i = from; i < samples.size(); ++i) {
+        sum += static_cast<double>(samples[i]) * samples[i];
+    }
+    return samples.size() > from ? static_cast<float>(std::sqrt(sum / static_cast<double>(samples.size() - from))) : 0.0f;
+}
+
+} // namespace
+
+KEEL_TEST({{SNAKE}}_spec_is_valid_and_registered) {
+    const processor::Spec& spec = {{NAME}}::spec();
+    KEEL_CHECK(processor::isValid(spec));
+    KEEL_CHECK_EQ(spec.busCount(processor::BusDirection::Input), 1u);
+    KEEL_CHECK_EQ(spec.busCount(processor::BusDirection::Output), 1u);
+    KEEL_CHECK_EQ({{NAME}}::table().size(), 2u);
+    {{NAMESPACE}}::register{{NAME}}();
+    base::NonRealtime nrt;
+    processor::HostLink link;
+    KEEL_CHECK(render::createInstance("{{MODEL}}", nrt, link, {}) != nullptr);
+}
+
+KEEL_TEST({{SNAKE}}_renders_are_clean_and_independent_of_the_block_plan) {
+    const render::AudioFile input = noise(kFrames);
+    const auto timelineFor = [](const Rig& rig) {
+        render::Timeline timeline;
+        timeline.point(0, rig.index({{NAME}}::kToneId), 2000.0f);
+        timeline.point(20005, rig.index({{NAME}}::kGainId), -6.0f);   // between two control ticks
+        timeline.point(30001, rig.index({{NAME}}::kToneId), 500.0f);
+        return timeline;
+    };
+
+    Rig reference;
+    render::RenderStats stats;
+    const render::AudioFile expected = renderWith(reference, render::BlockPlan::fixed(kMax), timelineFor(reference), input, &stats);
+    KEEL_REQUIRE_EQ(expected.numChannels(), 2u);
+    KEEL_CHECK_EQ(stats.rtViolations, 0u);
+    KEEL_CHECK_EQ(stats.allocations, 0u);
+    KEEL_CHECK_EQ(stats.nonFiniteSamples, 0u);
+    KEEL_CHECK(stats.peak > 0.01f);
+
+    const render::BlockPlan plans[] = {
+        render::BlockPlan::fixed(37),
+        render::BlockPlan::sequence({1, 7, 64, 100, 512, 3, 0, 31}),
+        render::BlockPlan::random(1, kMax, 7),
+        render::BlockPlan::pathological(kMax),
+    };
+    for (const render::BlockPlan& plan : plans) {
+        Rig rig;
+        const render::AudioFile actual = renderWith(rig, plan, timelineFor(rig), input);
+        const render::Comparison comparison = render::compare(actual, expected, render::Tolerance::exact());
+        if (!comparison.equal) {
+            std::printf("plan %s: %s\n", plan.describe().c_str(), comparison.describe().c_str());
+        }
+        KEEL_CHECK(comparison.equal);
+    }
+
+    Rig realtime(processor::RenderMode::Realtime);
+    const render::AudioFile live = renderWith(realtime, render::BlockPlan::fixed(kMax), timelineFor(realtime), input);
+    KEEL_CHECK(render::compare(live, expected, render::Tolerance::exact()).equal);
+}
+
+KEEL_TEST({{SNAKE}}_gain_scales_the_output) {
+    const render::AudioFile input = noise(kFrames);
+    Rig unity;
+    render::Timeline plain;
+    plain.point(0, unity.index({{NAME}}::kGainId), 0.0f);
+    const render::AudioFile reference = renderWith(unity, render::BlockPlan::fixed(kMax), plain, input);
+
+    Rig attenuated;
+    render::Timeline quieter;
+    quieter.point(0, attenuated.index({{NAME}}::kGainId), -20.0f);
+    const render::AudioFile out = renderWith(attenuated, render::BlockPlan::fixed(kMax), quieter, input);
+
+    // After the 10 ms smoothing, the ratio is the gain: 0.1 (-20 dB) within 1 %.
+    const float ratio = rms(out.channels[0], 24000) / rms(reference.channels[0], 24000);
+    std::printf("gain -20 dB: rms ratio %.4f (expected %.4f)\n", static_cast<double>(ratio),
+                static_cast<double>(dsp::dbToGain(-20.0f)));
+    KEEL_CHECK_NEAR(ratio, dsp::dbToGain(-20.0f), 0.001f);
+    KEEL_CHECK(rms(reference.channels[0], 24000) < rms(input.channels[0], 24000)); // the low-pass removes energy
+}
+
+KEEL_TEST({{SNAKE}}_factory_presets_load) {
+    const std::span<const presets::FactoryPreset> table = {{NAME}}::factoryPresets();
+    KEEL_REQUIRE_EQ(table.size(), std::size_t{2});
+    KEEL_CHECK(table[0].name == "Init");
+    Rig rig;
+    KEEL_REQUIRE(rig.ready);
+    for (const presets::FactoryPreset& preset : table) {
+        KEEL_CHECK(presets::loadBytes(*rig.instance, preset.bytes).ok());
+    }
+    KEEL_CHECK(presets::findFactoryPreset(table, "Init") == &table[0]);
+    KEEL_CHECK(presets::findFactoryPreset(table, "none") == nullptr);
+}

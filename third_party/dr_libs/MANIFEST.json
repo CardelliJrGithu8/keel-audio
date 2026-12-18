@@ -1,0 +1,26 @@
+{
+  "name": "dr_libs",
+  "version": "dr_flac 0.13.4 (mackron/dr_libs commit dfe8377631000664666519fdb83da193fd8037f4, 2026-08-31)",
+  "upstream": "https://github.com/mackron/dr_libs",
+  "source": "https://raw.githubusercontent.com/mackron/dr_libs/dfe8377631000664666519fdb83da193fd8037f4/",
+  "sha256": {
+    "dr_flac.h": "111144e778f55738db6851cb226015c419e00d04b916a09506d4856d9cff945c",
+    "LICENSE": "dd1c647e6f767f8ff4b2dfae0fed314726600a01e0cf1ef556afddd5fa96ff15"
+  },
+  "license": "Public domain (Unlicense) or MIT No Attribution, at the user's choice; Keel uses the MIT-0 option",
+  "license_file": "LICENSE",
+  "ships": true,
+  "used_by": "keel/audiofile (FLAC decoding behind keel::audiofile; WAVE and AIFF are parsed by Keel's own code). Size limits are enforced by keel::audiofile before any decode, and tests/fuzz/fuzz_audiofile.cpp covers this decoder.",
+  "kept": [
+    "dr_flac.h",
+    "LICENSE"
+  ],
+  "added": [
+    "keel_dr_flac_impl.c (Keel's implementation translation unit: DR_FLAC_NO_STDIO, DR_FLAC_NO_OGG)"
+  ],
+  "removed": [
+    "dr_wav.h, dr_mp3.h and everything else in the repository: Keel parses WAVE itself, and reads MP3 only through the operating system's codecs (docs/AUDIO_FILES.md), never a vendored decoder"
+  ],
+  "patches": [],
+  "vendored": "2026-09-08"
+}

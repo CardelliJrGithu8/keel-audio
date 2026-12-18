@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "kit": "material-kit-03",
+  "namespace": "materialKit03",
+  "date": "2026-10-16",
+  "source_pixels_unchanged": true,
+  "crop_measurement": "Square around alpha >=8 bounding box plus 8px per side; low-alpha generation speckles outside it are excluded by source crop only.",
+  "assets": [
+    {
+      "id": "titanium",
+      "file": "knob-titanium-v3.png",
+      "role": "knob",
+      "title": "Titanium / champagne",
+      "transparent": true,
+      "sha256": "4e24562040ac7beea1ef392374d3db6968e09c6dc693f006c989fce260510855",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        111,
+        103,
+        1032,
+        1032
+      ],
+      "crop_normalized": [
+        0.08851674641148326,
+        0.08213716108452951,
+        0.8229665071770335,
+        0.8229665071770335
+      ],
+      "runtime_side": 256,
+      "prompt_index": 0
+    },
+    {
+      "id": "walnut",
+      "file": "knob-walnut-v3.png",
+      "role": "knob",
+      "title": "Walnut / ebony",
+      "transparent": true,
+      "sha256": "fa990bc254ae5143d13c810124080f3fe931d9671cfd447f0207c4c2964c113d",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        70,
+        70,
+        1113,
+        1113
+      ],
+      "crop_normalized": [
+        0.05582137161084529,
+        0.05582137161084529,
+        0.8875598086124402,
+        0.8875598086124402
+      ],
+      "runtime_side": 256,
+      "prompt_index": 1
+    },
+    {
+      "id": "amber",
+      "file": "knob-amber-v3.png",
+      "role": "knob",
+      "title": "Smoked amber glass",
+      "transparent": true,
+      "sha256": "70d4dd71ea455275472ce403be13d62d4108b7fa978c7904a742c6fd378cd89f",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        77,
+        75,
+        1101,
+        1101
+      ],
+      "crop_normalized": [
+        0.06140350877192982,
+        0.05980861244019139,
+        0.8779904306220095,
+        0.8779904306220095
+      ],
+      "runtime_side": 256,
+      "prompt_index": 2
+    },
+    {
+      "id": "aurora",
+      "file": "panel-aurora-v3.png",
+      "role": "panel",
+      "title": "Aurora brushed laminate",
+      "transparent": false,
+      "sha256": "4682388bbe862391c47b402d2cb2d94b8abc819c449ca9e3a5041f4463d4a9c4",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "crop_normalized": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "runtime_side": 256,
+      "prompt_index": 3
+    }
+  ]
+}

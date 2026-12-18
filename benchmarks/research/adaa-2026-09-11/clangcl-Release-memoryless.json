@@ -1,0 +1,12 @@
+{
+  "keel_bench": 1,
+  "timestamp": 1789165459,
+  "compiler": "clang",
+  "configuration": "Release",
+  "cpu": { "vendor": "GenuineIntel", "logical_cores": 32, "avx2": true, "fma": true, "avx512f": false, "neon": false },
+  "pinned_mask": "0xffff",
+  "results": [
+    { "name": "dsp_memoryless_hard_float_512", "calls": 1008000, "samples": 7875, "batch": 128, "min_ns": 166.41, "median_ns": 233.59, "p90_ns": 303.91, "p99_ns": 484.38, "max_ns": 2418.75, "mean_ns": 248.03, "cycles": 600.0, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 0.4562, "ns_per_item": 0.0000, "budget_percent": 0.00219, "allocations": null },
+    { "name": "dsp_memoryless_soft_cubic_float_512", "calls": 530496, "samples": 8289, "batch": 64, "min_ns": 314.06, "median_ns": 446.88, "p90_ns": 582.81, "p99_ns": 878.12, "max_ns": 4803.12, "mean_ns": 471.29, "cycles": 1140.2, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 0.8728, "ns_per_item": 0.0000, "budget_percent": 0.00419, "allocations": null }
+  ]
+}

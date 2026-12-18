@@ -1,0 +1,26 @@
+{
+  "generator": "built-in image_gen",
+  "date": "2026-10-16",
+  "prompts": [
+    {
+      "id": "titanium",
+      "transparent": true,
+      "prompt": "Use case: product-mockup. Asset type: production bitmap material cap for a KEEL native audio-plugin rotary knob. Primary request: one beautiful three-dimensional machined titanium knob cap with a dark graphite face and a fine champagne-metal concentric rim, a precise modern studio instrument feel. Camera: exactly orthographic top down, perfect centered circular silhouette, no perspective or side view. Materials: fine radial machining, shallow recessed satin center, tactile micro-fluted outer edge, realistic modest physical depth. Lighting: fixed soft studio light from upper left, gentle highlights contained inside the silhouette. Composition: single isolated cap on actual transparent background, square canvas, centered circle occupies about 78 percent width, generous completely clear margin on all sides. No detached shadow, pedestal or surrounding panel. No pointer, no tick, no notch, no arc, no numbers, no letters, no logo; the application draws all value/state indicators. Keep the face clean enough for a native two-tone pointer. Premium photorealistic product render, sharp antialiased alpha edge, no checkerboard artwork."
+    },
+    {
+      "id": "walnut",
+      "transparent": true,
+      "prompt": "Use case: product-mockup. Asset type: production bitmap cap for a KEEL audio-plugin rotary knob. Primary request: one beautiful tactile walnut-and-ebony knob cap, a luxurious handcrafted electronic studio instrument component. Exactly orthographic top-down view with a perfectly centered circular silhouette. A shallow domed center of dark warm walnut with delicate fine natural wood grain, a narrow dark ebony perimeter and subtle brushed bronze micro-fluted outer rim. Fixed soft studio light from upper left, realistic gentle depth and restrained specular highlights. A single isolated object on genuine transparent background; square canvas, circle about78 percent width with clear margins on all sides. No perspective, detached shadow or base, no surrounding device. No pointer, notch, tick, scale, arc, numbers, letters, logo or watermark. Native UI will draw the moving indicator so face must remain unmarked. Fine high-end photorealistic product render with crisp antialiased alpha edges, no checkerboard artwork."
+    },
+    {
+      "id": "amber",
+      "transparent": true,
+      "prompt": "Use case: product-mockup. Asset type: production bitmap cap for a KEEL audio-plugin rotary knob. Primary request: one jewel-like three-dimensional smoked amber glass knob cap with a broad convex translucent warm honey face over a dark inset center, a narrow polished gunmetal rim and fine subtle outer fluting. Elegant, tactile, restrained premium electronic instrument component. Camera exactly orthographic top down, perfectly centered round silhouette, no perspective. Fixed soft studio lighting from upper left; believable thick glass refraction and internal amber depth, modest contained highlights, no invented functional indicator. Single isolated cap on actual transparent background, square canvas with circle about78 percent width, completely clear generous margins. No detached shadow, base, background or surrounding device. No pointer, notch, tick, scale, arc, numbers, text, logo or watermark: all state indicators are drawn live by the app. Smooth clean unmarked face and crisp antialiased alpha edge, no checkerboard artwork."
+    },
+    {
+      "id": "aurora",
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: reusable opaque panel-material texture for a KEEL native audio-plugin editor. Primary request: a beautiful subtle aurora-laminate material sheet, a deep graphite metallic base with fine horizontal brushed grain and restrained petrol teal / muted indigo iridescent reflections. It should feel like a premium instrument panel under soft diffuse studio light, not a space scene. Orthographic flat texture filling the entire square image edge to edge. Quiet detail and low contrast, no central object, no horizon, no border, no frame, no device, no knobs, no screws, no vents, no large bright flare, no gradients to pure black, no writing or logo or watermark. No functional graphs or meters. The software uses it as a faint decorative panel well behind solid native label surfaces. Opaque RGB background, crisp material grain, smoothly varied subdued reflection. Not claimed seamless or tileable."
+    }
+  ]
+}

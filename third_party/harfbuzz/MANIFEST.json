@@ -1,0 +1,25 @@
+{
+  "name": "harfbuzz",
+  "version": "14.4.0",
+  "upstream": "https://github.com/harfbuzz/harfbuzz",
+  "source": "https://github.com/harfbuzz/harfbuzz/releases/download/14.4.0/harfbuzz-14.4.0.tar.xz",
+  "sha256": "2357ed966c6ced7bfa720b0640c0231065af01158fbea215093ffa15aed44371",
+  "license": "MIT-style (Old MIT)",
+  "license_file": "COPYING",
+  "ships": true,
+  "used_by": "keel/ui/text (shaping behind TextShaper; private); compiled from src/harfbuzz.cc with no platform integrations",
+  "kept": [
+    "src/harfbuzz.cc and every .cc it includes",
+    "src/**/*.hh and *.h",
+    "COPYING",
+    "AUTHORS"
+  ],
+  "removed": [
+    "docs, test, util, perf, subprojects, build files",
+    "src/rust, src/wasm (not compiled)",
+    "subsetter sources, test and tool sources, generators"
+  ],
+  "added": [],
+  "patches": [],
+  "vendored": "2026-09-04"
+}

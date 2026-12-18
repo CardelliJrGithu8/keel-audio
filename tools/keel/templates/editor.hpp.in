@@ -1,0 +1,39 @@
+#pragma once
+
+#include <keel/presets/library.hpp>
+#include <keel/ui/bind/binding.hpp>
+#include <keel/ui/bind/preset_bar.hpp>
+#include <keel/ui/widgets/controls.hpp>
+#include <keel/ui/widgets/label.hpp>
+#include <keel/ui/widgets/meter.hpp>
+
+#include <cstddef>
+#include <span>
+#include <vector>
+
+// {{DISPLAY}}'s editor, scaffolded by `keel new --editor` (docs/UI_DESIGN.md, docs/PRESETS.md): a
+// title, the preset bar (with its browser) over the model's factory presets (presets/, embedded into the product
+// library) and the user's directory, a bypass toggle for the framework's bypass parameter, one knob per
+// parameter of the table bound through the ControlBridge, and an output meter fed from the
+// instance's Feeds. Product code: it knows widgets and the binding module, nothing about hosts
+// or windows. Threads: Control (UI thread).
+
+namespace {{NAMESPACE}} {
+
+class {{NAME}}Editor final : public keel::ui::Editor {
+public:
+    using keel::ui::Editor::Editor;
+    void build() override;
+
+    [[nodiscard]] keel::ui::PresetBar* presetBar() const noexcept { return presets_; }
+    [[nodiscard]] keel::ui::Meter* meter() const noexcept { return meter_; }
+    [[nodiscard]] std::size_t knobCount() const noexcept { return knobs_.size(); }
+    [[nodiscard]] keel::ui::Knob* knob(std::size_t index) const noexcept { return index < knobs_.size() ? knobs_[index] : nullptr; }
+
+private:
+    std::vector<keel::ui::Knob*> knobs_;
+    keel::ui::PresetBar* presets_ = nullptr;
+    keel::ui::Meter* meter_ = nullptr;
+};
+
+} // namespace {{NAMESPACE}}

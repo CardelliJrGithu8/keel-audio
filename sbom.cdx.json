@@ -1,0 +1,397 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "framework",
+      "name": "Keel",
+      "version": "0.1.0",
+      "licenses": [
+        {
+          "expression": "GPL-3.0-only OR LicenseRef-Cardelli-Commercial"
+        }
+      ],
+      "supplier": {
+        "name": "Cardelli Plugins"
+      }
+    },
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "keel scripts/sbom.py"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "Catch2",
+      "version": "3.7.1",
+      "scope": "excluded",
+      "description": "test executables only (ported Substrate tests); never linked into shipped products",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSL-1.0"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/catchorg/Catch2/archive/refs/tags/v3.7.1.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "c991b247a1a0d7bb9c39aa35faf0fe9e19764213f28ffba3109388e62ee0269c"
+            }
+          ]
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/catchorg/Catch2"
+        }
+      ],
+      "properties": [
+        {
+          "name": "keel:vendored",
+          "value": "2026-09-03"
+        },
+        {
+          "name": "keel:patched",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "clap",
+      "version": "1.2.10",
+      "scope": "required",
+      "description": "formats/clap (the adapter) and .clap bundle targets; the C ABI headers only, no helper libraries",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/free-audio/clap/archive/refs/tags/1.2.10.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "58fdb977c6678859c15d57942378b651399178f49a3a8ecad1813b9f231dc096"
+            }
+          ]
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/free-audio/clap"
+        }
+      ],
+      "properties": [
+        {
+          "name": "keel:vendored",
+          "value": "2026-09-04"
+        },
+        {
+          "name": "keel:patched",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "dr_libs",
+      "version": "dr_flac 0.13.4 (mackron/dr_libs commit dfe8377631000664666519fdb83da193fd8037f4, 2026-08-31)",
+      "scope": "required",
+      "description": "keel/audiofile (FLAC decoding behind keel::audiofile; WAVE and AIFF are parsed by Keel's own code). Size limits are enforced by keel::audiofile before any decode, and tests/fuzz/fuzz_audiofile.cpp covers this decoder.",
+      "licenses": [
+        {
+          "license": {
+            "name": "Public domain (Unlicense) or MIT No Attribution, at the user's choice; Keel uses the MIT-0 option"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://raw.githubusercontent.com/mackron/dr_libs/dfe8377631000664666519fdb83da193fd8037f4/",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": {
+                "dr_flac.h": "111144e778f55738db6851cb226015c419e00d04b916a09506d4856d9cff945c",
+                "LICENSE": "dd1c647e6f767f8ff4b2dfae0fed314726600a01e0cf1ef556afddd5fa96ff15"
+              }
+            }
+          ]
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/mackron/dr_libs"
+        }
+      ],
+      "properties": [
+        {
+          "name": "keel:vendored",
+          "value": "2026-09-08"
+        },
+        {
+          "name": "keel:patched",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "freetype",
+      "version": "2.14.3",
+      "scope": "required",
+      "description": "keel/ui/text (glyph rasterisation behind GlyphRasterizer; private)",
+      "licenses": [
+        {
+          "license": {
+            "name": "FreeType License (FTL)"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/freetype/freetype/archive/refs/tags/VER-2-14-3.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "dc49de6b01a266eef4876a4dd34d9842c475d3e28ff2eff63bd2fb760ab56261"
+            }
+          ]
+        },
+        {
+          "type": "website",
+          "url": "https://freetype.org (mirror https://github.com/freetype/freetype)"
+        }
+      ],
+      "properties": [
+        {
+          "name": "keel:vendored",
+          "value": "2026-09-04"
+        },
+        {
+          "name": "keel:patched",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "harfbuzz",
+      "version": "14.4.0",
+      "scope": "required",
+      "description": "keel/ui/text (shaping behind TextShaper; private); compiled from src/harfbuzz.cc with no platform integrations",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT-style (Old MIT)"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/harfbuzz/harfbuzz/releases/download/14.4.0/harfbuzz-14.4.0.tar.xz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "2357ed966c6ced7bfa720b0640c0231065af01158fbea215093ffa15aed44371"
+            }
+          ]
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/harfbuzz/harfbuzz"
+        }
+      ],
+      "properties": [
+        {
+          "name": "keel:vendored",
+          "value": "2026-09-04"
+        },
+        {
+          "name": "keel:patched",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "inter",
+      "version": "4.1",
+      "scope": "required",
+      "description": "keel/ui/text default face (embedded into the binary by scripts/embed_binary.py); products may ship their own fonts",
+      "licenses": [
+        {
+          "license": {
+            "name": "SIL Open Font License 1.1"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e"
+            }
+          ]
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/rsms/inter"
+        }
+      ],
+      "properties": [
+        {
+          "name": "keel:vendored",
+          "value": "2026-09-04"
+        },
+        {
+          "name": "keel:patched",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "stb",
+      "version": "stb_image 2.30, stb_image_write 1.16 (nothings/stb commit 2c980bb59875b0d32144a71867fbdebb2f77cd20, 2026-08-02)",
+      "scope": "required",
+      "description": "keel/image (PNG, JPEG, BMP, TGA, GIF, PSD, PNM decoding and PNG encoding behind keel::image); size limits are enforced by keel::image before any decode",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT (dual-licensed with public domain; Keel uses the MIT option)"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://raw.githubusercontent.com/nothings/stb/2c980bb59875b0d32144a71867fbdebb2f77cd20/",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": {
+                "stb_image.h": "594c2fe35d49488b4382dbfaec8f98366defca819d916ac95becf3e75f4200b3",
+                "stb_image_write.h": "cbd5f0ad7a9cf4468affb36354a1d2338034f2c12473cf1a8e32053cb6914a05",
+                "LICENSE": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+              }
+            }
+          ]
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/nothings/stb"
+        }
+      ],
+      "properties": [
+        {
+          "name": "keel:vendored",
+          "value": "2026-09-04"
+        },
+        {
+          "name": "keel:patched",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "vst3_pluginterfaces",
+      "version": "3.8.1 (build 84)",
+      "scope": "required",
+      "description": "formats/vst3 (the adapter) and .vst3 bundle targets; the interface headers plus the four base translation units (FUID, core interface ids, string helpers), never the SDK's helper library",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/steinbergmedia/vst3_pluginterfaces/archive/refs/tags/v3.8.1_build_84.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "19e88e225b6ecb4a3c429d3ff2fd511be9c6c8b8b1c7e86b05949b45c0553e2d"
+            }
+          ]
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/steinbergmedia/vst3_pluginterfaces"
+        }
+      ],
+      "properties": [
+        {
+          "name": "keel:vendored",
+          "value": "2026-09-04"
+        },
+        {
+          "name": "keel:patched",
+          "value": "false"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "yyjson",
+      "version": "0.12.0",
+      "scope": "required",
+      "description": "keel::state JSON codec (behind state/json_codec.hpp); compiled as C into keel_yyjson",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://github.com/ibireme/yyjson/archive/refs/tags/0.12.0.tar.gz",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "b16246f617b2a136c78d73e5e2647c6f1de1313e46678062985bdcf1f40bb75d"
+            }
+          ]
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/ibireme/yyjson"
+        }
+      ],
+      "properties": [
+        {
+          "name": "keel:vendored",
+          "value": "2026-09-04"
+        },
+        {
+          "name": "keel:patched",
+          "value": "false"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "format": "keel-preset",
+  "formatVersion": 1,
+  "meta": {
+    "name": "Init",
+    "author": "{{VENDOR}}",
+    "description": "The table defaults: a saw with a short attack.",
+    "productId": "{{ID}}",
+    "tags": ["Factory", "Init"]
+  },
+  "modules": {
+    "format": "keel-instance",
+    "formatVersion": 1,
+    "parameters": {
+      "{{SNAKE}}.waveform": 1,
+      "{{SNAKE}}.attack": 10.0,
+      "{{SNAKE}}.release": 200.0,
+      "{{SNAKE}}.level": -18.0
+    },
+    "{{STATE}}": {
+      "version": 1
+    }
+  }
+}

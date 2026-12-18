@@ -1,0 +1,391 @@
+#include <{{SNAKE}}/{{SNAKE}}.hpp>
+
+#include "{{SNAKE}}_presets.hpp"
+
+#include <keel/audio/layout.hpp>
+#include <keel/dsp/conversions.hpp>
+#include <keel/params/mapping.hpp>
+#include <keel/params/spec.hpp>
+#include <keel/processor/block.hpp>
+#include <keel/processor/configure.hpp>
+#include <keel/processor/feeds.hpp>
+#include <keel/processor/instance.hpp>
+#include <keel/processor/spec.hpp>
+#include <keel/render/registry.hpp>
+
+#include <cmath>
+#include <span>
+#include <utility>
+
+namespace {{NAMESPACE}} {
+namespace {
+
+using namespace keel;
+
+const char* const kWaveformLabels[] = {"Sine", "Saw", "Pulse", "Triangle"};
+
+[[nodiscard]] std::uint32_t choice(float value, std::uint32_t count) noexcept {
+    const float rounded = std::round(value);
+    if (!(rounded > 0.0f)) {
+        return 0;
+    }
+    return rounded >= static_cast<float>(count - 1) ? count - 1 : static_cast<std::uint32_t>(rounded);
+}
+
+[[nodiscard]] bool isControlTick(base::SamplePosition position) noexcept {
+    constexpr auto interval = static_cast<base::SamplePosition>({{NAME}}::kControlInterval);
+    return position % interval == 0;
+}
+
+[[nodiscard]] float stepFor(float milliseconds, double sampleRate) noexcept {
+    const double frames = static_cast<double>(milliseconds) * 0.001 * sampleRate;
+    return frames < 1.0 ? 1.0f : static_cast<float>(1.0 / frames);
+}
+
+std::unique_ptr<processor::Instance> make{{NAME}}(const base::NonRealtime& nrt, processor::HostLink& host,
+                                                   const render::ControlMap& controls) {
+    static_cast<void>(controls);
+    return processor::Instance::create<{{NAME}}>(nrt, host);
+}
+
+} // namespace
+
+{{NAME}}::{{NAME}}() { buildDefaultMatrix(); }
+
+std::span<const presets::FactoryPreset> {{NAME}}::factoryPresets() {
+    static const std::vector<presets::FactoryPreset> kTable = [] {
+        namespace table = keel::resources::{{SNAKE}}_presets;
+        std::vector<presets::FactoryPreset> out;
+        for (std::size_t i = 0; i < table::count(); ++i) {
+            const table::Entry& entry = table::at(i);
+            out.push_back(presets::factoryPreset(entry.name, entry.data, entry.size, "Factory"));
+        }
+        return out;
+    }();
+    return kTable;
+}
+
+const params::Table& {{NAME}}::table() {
+    static const params::Table kTable = [] {
+        params::Table::Builder builder;
+        builder.group("Oscillator");
+        builder.add(params::Spec{.id = kWaveformId,
+                                 .name = "Waveform",
+                                 .shortName = "Wave",
+                                 .unit = "",
+                                 .mapping = params::Mapping::enumerated(4),
+                                 .defaultPlain = 1.0f, // Saw
+                                 .smoothing = {params::Smoothing::None, 0.0f},
+                                 .flags = params::Automatable,
+                                 .enumLabels = kWaveformLabels});
+        builder.group("Envelope");
+        builder.add(params::Spec{.id = kAttackId,
+                                 .name = "Attack",
+                                 .shortName = "Att",
+                                 .unit = "ms",
+                                 .mapping = params::Mapping::logarithmic(1.0f, 2000.0f),
+                                 .defaultPlain = 10.0f,
+                                 .smoothing = {params::Smoothing::None, 0.0f},
+                                 .flags = params::Automatable});
+        builder.add(params::Spec{.id = kReleaseId,
+                                 .name = "Release",
+                                 .shortName = "Rel",
+                                 .unit = "ms",
+                                 .mapping = params::Mapping::logarithmic(1.0f, 5000.0f),
+                                 .defaultPlain = 200.0f,
+                                 .smoothing = {params::Smoothing::None, 0.0f},
+                                 .flags = params::Automatable});
+        builder.group("Output");
+        builder.add(params::Spec{.id = kLevelId,
+                                 .name = "Level",
+                                 .shortName = "Level",
+                                 .unit = "dB",
+                                 .mapping = params::Mapping::linear(-60.0f, 6.0f),
+                                 .defaultPlain = -18.0f, // eight voices at full velocity stay below full scale
+                                 .smoothing = {params::Smoothing::Linear, 0.01f},
+                                 .flags = params::Automatable | params::Modulatable | params::HostModulatable});
+        return builder.build();
+    }();
+    return kTable;
+}
+
+const processor::Spec& {{NAME}}::spec() {
+    static constexpr audio::ChannelLayout kLayouts[] = {audio::ChannelLayout::stereo(), audio::ChannelLayout::mono()};
+    static constexpr processor::BusSpec kBuses[] = {
+        processor::BusSpec{"out", processor::BusDirection::Output, processor::BusKind::Main,
+                           std::span<const audio::ChannelLayout>(kLayouts), false, processor::BusSpec::kNoPair},
+    };
+    static constexpr processor::NotePortSpec kNotePorts[] = {
+        processor::NotePortSpec{"notes", processor::BusDirection::Input, processor::DialectEvents, processor::DialectEvents},
+    };
+    static constexpr processor::ControllerPage kControllerPages[] = {
+        {1, "Main", "", {kLevelId, kWaveformId, kAttackId, kReleaseId}},
+    };
+    static const processor::Spec kSpec = [] {
+        processor::Spec spec;
+        spec.id = "{{ID}}";
+        spec.name = "{{DISPLAY}}";
+        spec.vendor = "{{VENDOR}}";
+        spec.version = processor::Version{0, 1, 0};
+        spec.categories = processor::CategoryInstrument | processor::CategorySynthesizer;
+        spec.buses = std::span<const processor::BusSpec>(kBuses);
+        spec.notePorts = std::span<const processor::NotePortSpec>(kNotePorts);
+        spec.parameters = &table();
+        spec.stateSchema = state::Schema{"{{STATE}}", 1};
+        // A new product has nothing saved yet, so its first engine version takes the exact ramp law
+        // (ADR-0054, amended 2026-11-12): no project made on an older law exists to keep its sound.
+        spec.engine.exactRampsFrom = 1;
+        spec.controlInterval = kControlInterval;
+        spec.controllerPages = kControllerPages;
+        return spec;
+    }();
+    return kSpec;
+}
+
+// A source added in a later version goes at the end of this list, never in between: a saved connection
+// names its source by index, and a patch saved before the source existed gets it back from here when it
+// loads (mod::Matrix::load).
+std::vector<mod::SourceSpec> {{NAME}}::defaultSources() {
+    return {mod::SourceSpec::lfo("LFO", mod::LfoShape::Sine, 0.5f)}; // kLfo
+}
+
+void {{NAME}}::buildDefaultMatrix() {
+    matrix_.clear();
+    for (mod::SourceSpec& source : defaultSources()) {
+        static_cast<void>(matrix_.addSource(std::move(source)));
+    }
+    const std::uint32_t level = table().indexOf(kLevelId).value_or(3);
+    static_cast<void>(matrix_.addConnection(
+        mod::Connection{kLfo, level, 0.05f, mod::Polarity::Bipolar, mod::Curve::Linear, 0.0f, true}));
+}
+
+base::Status {{NAME}}::configure(const processor::Configure& configure) {
+    sampleRate_ = configure.sampleRate;
+    levelIndex_ = table().indexOf(kLevelId).value_or(0);
+    waveformIndex_ = table().indexOf(kWaveformId).value_or(1);
+    attackIndex_ = table().indexOf(kAttackId).value_or(2);
+    releaseIndex_ = table().indexOf(kReleaseId).value_or(3);
+    levelDb_.assign(configure.maxFrames, 0.0f);
+    const params::Table& t = table();
+    applyControls(t.at(waveformIndex_).defaultPlain, t.at(attackIndex_).defaultPlain, t.at(releaseIndex_).defaultPlain);
+    mod::RuntimeConfig runtimeConfig;
+    runtimeConfig.sampleRate = sampleRate_;
+    runtimeConfig.controlInterval = kControlInterval;
+    runtimeConfig.maxVoices = 1; // global sources only; per-voice modulation is keel::voices territory
+    runtimeConfig.paramCount = table().size();
+    runtime_ = std::make_unique<mod::Runtime>(nrt_, runtimeConfig);
+    KEEL_TRY(commitMatrix());
+    reset();
+    return base::Status::success();
+}
+
+base::Status {{NAME}}::commitMatrix() {
+    if (runtime_ == nullptr) {
+        return base::Status::success(); // published by configure()
+    }
+    base::Result<std::unique_ptr<mod::Plan>> plan = matrix_.compile(nrt_, table(), mod::PlanConfig{sampleRate_, kControlInterval});
+    if (!plan.ok()) {
+        return plan.status();
+    }
+    static_cast<void>(runtime_->publish(std::move(plan.value())));
+    static_cast<void>(runtime_->reclaim());
+    return base::Status::success();
+}
+
+void {{NAME}}::reset() noexcept {
+    for (Voice& voice : voices_) {
+        voice.oscillator.reset();
+        voice.envelope = 0.0f;
+        voice.held = false;
+        voice.active = false;
+    }
+    counter_ = 0;
+    if (runtime_ != nullptr) {
+        runtime_->reset(); // the modulation sources' envelopes, followers and controllers, as a fresh instance's
+    }
+}
+
+std::uint32_t {{NAME}}::activeVoices() const noexcept {
+    std::uint32_t count = 0;
+    for (const Voice& voice : voices_) {
+        count += voice.active ? 1u : 0u;
+    }
+    return count;
+}
+
+void {{NAME}}::applyControls(float waveform, float attackMs, float releaseMs) noexcept {
+    const auto shape = static_cast<dsp::Waveform>(choice(waveform, 4));
+    for (Voice& voice : voices_) {
+        voice.oscillator.setWaveform(shape);
+    }
+    attackStep_ = stepFor(attackMs, sampleRate_);
+    releaseStep_ = stepFor(releaseMs, sampleRate_);
+}
+
+void {{NAME}}::noteOn(const events::NoteId& note, float velocity) noexcept {
+    Voice* chosen = nullptr;
+    for (Voice& voice : voices_) { // a free voice, else the oldest
+        if (!voice.active) {
+            chosen = &voice;
+            break;
+        }
+        if (chosen == nullptr || voice.started < chosen->started) {
+            chosen = &voice;
+        }
+    }
+    chosen->note = note;
+    chosen->velocity = velocity < 0.0f ? 0.0f : (velocity > 1.0f ? 1.0f : velocity);
+    chosen->envelope = 0.0f;
+    chosen->held = true;
+    chosen->active = true;
+    chosen->started = counter_++;
+    chosen->oscillator.reset();
+    chosen->oscillator.set(dsp::midiToHz(static_cast<float>(note.key)), sampleRate_);
+}
+
+void {{NAME}}::noteOff(const events::NoteId& note) noexcept {
+    for (Voice& voice : voices_) {
+        if (voice.active && voice.held && note.matches(voice.note)) {
+            voice.held = false;
+        }
+    }
+}
+
+void {{NAME}}::choke(const events::NoteId& note) noexcept {
+    for (Voice& voice : voices_) {
+        if (voice.active && note.matches(voice.note)) {
+            voice.active = false;
+            voice.held = false;
+            voice.envelope = 0.0f;
+        }
+    }
+}
+
+void {{NAME}}::prepareBlock(processor::Block&) noexcept {
+    if (runtime_ != nullptr) {
+        runtime_->beginBlock(); // adopts a newly published plan at a block boundary
+    }
+}
+
+void {{NAME}}::modulate(const params::Tick& tick, params::ModulationInput& input) noexcept {
+    if (runtime_ != nullptr) {
+        runtime_->tick(tick, input, {}); // the LFO's contribution reaches the level lane through the pipeline
+    }
+}
+
+processor::ProcessStatus {{NAME}}::process(processor::Block& block) noexcept {
+    if (block.outputs.empty() || block.frames > levelDb_.size()) {
+        return processor::ProcessStatus::Error;
+    }
+    audio::View<float> out = block.outputs[0].audio;
+    if (out.numChannels() == 0) {
+        if (runtime_ != nullptr) {
+            runtime_->endBlock();
+        }
+        return processor::ProcessStatus::Continue;
+    }
+    const params::Lane waveform = block.lane(waveformIndex_);
+    const params::Lane attack = block.lane(attackIndex_);
+    const params::Lane release = block.lane(releaseIndex_);
+    block.lane(levelIndex_).render(std::span<float>(levelDb_.data(), block.frames));
+
+    float* first = out.data(0);
+    block.forEachSegment([&](const processor::Segment& segment) noexcept {
+        for (const events::Event& event : segment.events) { // the events at the segment's first frame
+            switch (event.kind) {
+            case events::EventKind::NoteOn:
+                noteOn(event.noteOn.note, event.noteOn.velocity);
+                break;
+            case events::EventKind::NoteOff:
+                noteOff(event.noteOff.note);
+                break;
+            case events::EventKind::NoteChoke:
+                choke(event.noteRef.note);
+                break;
+            default:
+                break;
+            }
+        }
+        if (isControlTick(block.position + static_cast<base::SamplePosition>(segment.start))) {
+            applyControls(waveform.at(segment.start), attack.at(segment.start), release.at(segment.start));
+        }
+        for (Frames f = segment.start; f < segment.end(); ++f) {
+            float sum = 0.0f;
+            for (Voice& voice : voices_) {
+                if (!voice.active) {
+                    continue;
+                }
+                if (voice.held) {
+                    voice.envelope = voice.envelope + attackStep_ > 1.0f ? 1.0f : voice.envelope + attackStep_;
+                } else {
+                    voice.envelope -= releaseStep_;
+                    if (voice.envelope <= 0.0f) {
+                        voice.envelope = 0.0f;
+                        voice.active = false;
+                        continue;
+                    }
+                }
+                sum += voice.oscillator.tick() * voice.envelope * voice.velocity;
+            }
+            first[f] = sum * dsp::dbToGain(levelDb_[f]);
+        }
+    });
+    for (std::uint32_t c = 1; c < out.numChannels(); ++c) {
+        float* dst = out.data(c);
+        for (Frames f = 0; f < block.frames; ++f) {
+            dst[f] = first[f];
+        }
+    }
+
+    if (block.feeds != nullptr && block.frames > 0) {
+        float peak = 0.0f;
+        float sumSquares = 0.0f;
+        for (Frames f = 0; f < block.frames; ++f) {
+            const float a = first[f] < 0.0f ? -first[f] : first[f];
+            peak = a > peak ? a : peak;
+            sumSquares += first[f] * first[f];
+        }
+        processor::MeterSample sample;
+        sample.channels = out.numChannels() < processor::MeterSample::kMaxChannels ? out.numChannels()
+                                                                                     : processor::MeterSample::kMaxChannels;
+        const float rms = std::sqrt(sumSquares / static_cast<float>(block.frames));
+        for (std::uint32_t c = 0; c < sample.channels; ++c) {
+            sample.peak[c] = peak;
+            sample.rms[c] = rms;
+        }
+        sample.position = block.position;
+        block.feeds->meters.publish(sample);
+    }
+    if (runtime_ != nullptr) {
+        runtime_->endBlock();
+    }
+    return processor::ProcessStatus::Continue;
+}
+
+// The table goes with it: a connection is persisted by the destination parameter's id, so inserting a
+// parameter in a later version of this product does not re-point every routing a user has saved
+// (docs/MODULATION.md §2).
+void {{NAME}}::save(state::Tree& tree, processor::StateContext) const { matrix_.save(tree.child("matrix"), &table()); }
+
+base::Status {{NAME}}::load(const state::Tree& tree, processor::StateContext) {
+    if (const state::Tree* stored = tree.findChild("matrix")) {
+        KEEL_TRY(matrix_.load(*stored, &table(), defaultSources()));
+    } else {
+        buildDefaultMatrix(); // a preset without a matrix (a hand-written one) plays the default
+    }
+    return commitMatrix();
+}
+
+void register{{NAME}}() {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    render::registerModel("{{MODEL}}",
+                          "{{DISPLAY}}: eight-voice oscillator synth with an LFO on the level (parameters: {{SNAKE}}.waveform, "
+                          "{{SNAKE}}.attack, {{SNAKE}}.release, {{SNAKE}}.level)",
+                          &make{{NAME}});
+}
+
+} // namespace {{NAMESPACE}}

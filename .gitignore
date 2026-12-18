@@ -1,0 +1,11 @@
+build/
+out/
+.vs/
+*.user
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+dist/
+# Screenshots the UI tests write into the working directory for inspection
+keel_ui_*_actual_*.png

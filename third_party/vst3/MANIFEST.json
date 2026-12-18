@@ -1,0 +1,24 @@
+{
+  "name": "vst3_pluginterfaces",
+  "version": "3.8.1 (build 84)",
+  "upstream": "https://github.com/steinbergmedia/vst3_pluginterfaces",
+  "source": "https://github.com/steinbergmedia/vst3_pluginterfaces/archive/refs/tags/v3.8.1_build_84.tar.gz",
+  "sha256": "19e88e225b6ecb4a3c429d3ff2fd511be9c6c8b8b1c7e86b05949b45c0553e2d",
+  "license": "MIT",
+  "license_file": "pluginterfaces/LICENSE.txt",
+  "ships": true,
+  "used_by": "formats/vst3 (the adapter) and .vst3 bundle targets; the interface headers plus the four base translation units (FUID, core interface ids, string helpers), never the SDK's helper library",
+  "kept": [
+    "pluginterfaces/base/**",
+    "pluginterfaces/gui/**",
+    "pluginterfaces/vst/**",
+    "pluginterfaces/LICENSE.txt",
+    "pluginterfaces/README.md"
+  ],
+  "removed": [
+    "pluginterfaces/test"
+  ],
+  "patches": [],
+  "vendored": "2026-09-04",
+  "notes": "The full SDK (base, public.sdk, cmake at the same tag) is not vendored; it is built once under %LOCALAPPDATA%/keel-tools/vst3sdk for the validator tool only (scripts/validate_vst3.py)."
+}

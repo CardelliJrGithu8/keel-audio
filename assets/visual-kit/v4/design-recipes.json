@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "kit": "material-kit-04",
+  "purpose": "Native composition plans using existing widgets and opt-in material looks; not a runtime JSON importer or product approval.",
+  "integration": {
+    "systems_api": "visual::systemWithId / visual::systemTheme",
+    "controls": "Existing Knob, Slider, Toggle, Button, Label, Meter and Panel own state, input, focus and semantics.",
+    "control_cells": "Use opaque native Panel surfaces behind every text/control rectangle. Set Knob::setDiameter to knob_face_dip; reserve the declared caption space.",
+    "header": "Reserve canonical product identity and shared-header space; this public kit imports no private component implementation.",
+    "text": "Generated textures carry no words, indicators or state. Material opacity does not establish arbitrary-image contrast.",
+    "meter": "Specimen amplitudes are fixed test data passed to Meter::setLevels; these designs do not claim a live audio input or measured processor feed.",
+    "accessibility": "Retain native focus, disabled/checked state and semantic labels. High contrast disables decorative bitmap draws.",
+    "assets": "Prepare full images during editor setup, share scene-local image IDs, and use normalized crops only as drawing metadata. Crops do not reduce image storage."
+  },
+  "recipes": [
+    {
+      "id": "jade-laboratory",
+      "title": "Jade laboratory strip",
+      "system": "laboratory",
+      "canvas_dip": [1000, 640],
+      "panel": {"asset": "nocturne", "look": "artwork::PanelLook", "rect_dip": [24, 96, 952, 520], "opacity": 0.10},
+      "reserved_regions": [
+        {"kind": "header", "rect_dip": [0, 0, 1000, 72]},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 112, 904, 48], "purpose": "Section title and fixed specimen disclosure"},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 176, 904, 240], "purpose": "Knob captions, native meter well and fixed levels"},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 432, 904, 160], "purpose": "Parameter strip and material action captions"}
+      ],
+      "controls": [
+        {"id": "amount", "type": "Knob", "rect_dip": [64, 196, 164, 184], "knob_face_dip": 128, "body_ratio": 0.74, "asset": "jade", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "balance", "type": "Knob", "rect_dip": [264, 224, 124, 144], "knob_face_dip": 88, "body_ratio": 0.74, "asset": "jade", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "enabled", "type": "Toggle", "rect_dip": [440, 244, 200, 32], "state_source": "native"},
+        {"id": "stereo", "type": "Meter", "rect_dip": [704, 188, 72, 172], "specimen_levels_linear": [0.25, 0.5], "state_source": "native"},
+        {"id": "level-label", "type": "Label", "rect_dip": [800, 194, 136, 80], "state_source": "native"},
+        {"id": "blend", "type": "Slider", "rect_dip": [64, 444, 520, 40], "state_source": "native"},
+        {"id": "primary", "type": "Button", "rect_dip": [64, 532, 240, 40], "asset": "nocturne", "look": "artwork::ButtonLook", "state_source": "native"},
+        {"id": "secondary", "type": "Button", "rect_dip": [328, 532, 240, 40], "asset": "chalk", "look": "artwork::ButtonLook", "state_source": "native"}
+      ],
+      "notes": "Use a native bipolar origin for Balance and separate opaque caption plates. The example meter values are -12.04/-6.02 dBFS, derived from fixed linear amplitudes, not captured audio."
+    },
+    {
+      "id": "ruby-luxury",
+      "title": "Ruby studio console",
+      "system": "luxury",
+      "canvas_dip": [1000, 640],
+      "panel": {"asset": "chalk", "look": "artwork::PanelLook", "rect_dip": [24, 96, 952, 520], "opacity": 0.10},
+      "reserved_regions": [
+        {"kind": "header", "rect_dip": [0, 0, 1000, 72]},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 112, 904, 48], "purpose": "Section title and fixed specimen disclosure"},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 176, 904, 240], "purpose": "Knob captions, native meter well and fixed levels"},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 432, 904, 160], "purpose": "Parameter strip and material action captions"}
+      ],
+      "controls": [
+        {"id": "intensity", "type": "Knob", "rect_dip": [64, 196, 164, 184], "knob_face_dip": 128, "body_ratio": 0.74, "asset": "ruby", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "fine", "type": "Knob", "rect_dip": [264, 224, 124, 144], "knob_face_dip": 88, "body_ratio": 0.74, "asset": "ruby", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "enabled", "type": "Toggle", "rect_dip": [440, 244, 200, 32], "state_source": "native"},
+        {"id": "stereo", "type": "Meter", "rect_dip": [704, 188, 72, 172], "specimen_levels_linear": [0.25, 0.5], "state_source": "native"},
+        {"id": "level-label", "type": "Label", "rect_dip": [800, 194, 136, 80], "state_source": "native"},
+        {"id": "blend", "type": "Slider", "rect_dip": [64, 444, 520, 40], "state_source": "native"},
+        {"id": "primary", "type": "Button", "rect_dip": [64, 532, 240, 40], "asset": "nocturne", "look": "artwork::ButtonLook", "state_source": "native"},
+        {"id": "secondary", "type": "Button", "rect_dip": [328, 532, 240, 40], "asset": "chalk", "look": "artwork::ButtonLook", "state_source": "native"}
+      ],
+      "notes": "Keep cap lighting stationary. Native pointers, value/origin arcs, meter geometry, action captions, focus and disabled state remain real controls; material textures are decoration only."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "keel_bench": 1,
+  "timestamp": 1789239301,
+  "compiler": "msvc",
+  "configuration": "Release",
+  "cpu": { "vendor": "GenuineIntel", "logical_cores": 32, "avx2": true, "fma": true, "avx512f": false, "neon": false },
+  "pinned_mask": "0xffff",
+  "results": [
+    { "name": "dsp_oversampled_shaping_1x_adaa", "calls": 38668, "samples": 9667, "batch": 4, "min_ns": 5550.00, "median_ns": 6225.00, "p90_ns": 7275.00, "p99_ns": 10975.00, "max_ns": 48150.00, "mean_ns": 6465.90, "cycles": 15642.1, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 12.1582, "ns_per_item": 0.0000, "budget_percent": 0.05836, "allocations": null },
+    { "name": "dsp_oversampled_shaping_1x_memoryless", "calls": 86144, "samples": 10768, "batch": 8, "min_ns": 2500.00, "median_ns": 2775.00, "p90_ns": 3362.50, "p99_ns": 4562.50, "max_ns": 30300.00, "mean_ns": 2902.16, "cycles": 7021.1, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 5.4199, "ns_per_item": 0.0000, "budget_percent": 0.02602, "allocations": null },
+    { "name": "dsp_oversampled_shaping_2x_adaa", "calls": 11985, "samples": 11985, "batch": 1, "min_ns": 15100.00, "median_ns": 20000.00, "p90_ns": 25600.00, "p99_ns": 34300.00, "max_ns": 163200.00, "mean_ns": 20859.94, "cycles": 50467.2, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 39.0625, "ns_per_item": 0.0000, "budget_percent": 0.18750, "allocations": null },
+    { "name": "dsp_oversampled_shaping_2x_memoryless", "calls": 21026, "samples": 10513, "batch": 2, "min_ns": 9950.00, "median_ns": 11250.00, "p90_ns": 14500.00, "p99_ns": 21400.00, "max_ns": 79250.00, "mean_ns": 11890.92, "cycles": 28767.0, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 21.9727, "ns_per_item": 0.0000, "budget_percent": 0.10547, "allocations": null },
+    { "name": "dsp_oversampled_shaping_4x_adaa", "calls": 6218, "samples": 6218, "batch": 1, "min_ns": 33800.00, "median_ns": 38000.00, "p90_ns": 44200.00, "p99_ns": 67900.00, "max_ns": 1783400.00, "mean_ns": 40206.13, "cycles": 97266.2, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 74.2188, "ns_per_item": 0.0000, "budget_percent": 0.35625, "allocations": null },
+    { "name": "dsp_oversampled_shaping_4x_memoryless", "calls": 8732, "samples": 8732, "batch": 1, "min_ns": 25100.00, "median_ns": 27100.00, "p90_ns": 32700.00, "p99_ns": 49100.00, "max_ns": 283000.00, "mean_ns": 28634.22, "cycles": 69218.3, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 52.9297, "ns_per_item": 0.0000, "budget_percent": 0.25406, "allocations": null }
+  ]
+}

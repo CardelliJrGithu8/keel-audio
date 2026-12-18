@@ -1,0 +1,142 @@
+# Keel CI matrix. The Windows legs are the ones exercised most; the macOS and Linux legs are
+# best-effort and may need fixes on hosted runners (contributions welcome).
+
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  windows-msvc:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        shell: cmd
+        run: scripts\win-env.cmd cmake --preset win-msvc
+      - name: Build Guarded
+        shell: cmd
+        run: scripts\win-env.cmd cmake --build --preset win-msvc-guarded
+      - name: Test Guarded
+        shell: cmd
+        run: ctest --preset win-msvc-guarded
+      - name: Build and test Release
+        shell: cmd
+        run: scripts\win-env.cmd cmake --build --preset win-msvc-release && ctest --preset win-msvc-release
+      - name: ODR audit
+        shell: cmd
+        run: scripts\win-env.cmd python scripts\odr_audit.py --build-dir %LOCALAPPDATA%\keel-build\win-msvc --config Guarded
+
+  windows-clangcl:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install LLVM 20+ (function-effects analysis)
+        shell: cmd
+        continue-on-error: true
+        run: winget install --id LLVM.LLVM --exact --silent --accept-package-agreements --accept-source-agreements
+      - name: Configure
+        shell: cmd
+        run: scripts\win-env.cmd cmake --preset win-clangcl
+      - name: Build Guarded (-Wfunction-effects as error on Clang 20+)
+        shell: cmd
+        run: scripts\win-env.cmd cmake --build --preset win-clangcl-guarded
+      - name: Test Guarded
+        shell: cmd
+        run: ctest --preset win-clangcl-guarded
+
+  windows-sdk:
+    # docs/SDK.md: build the SDK preset, install it to a prefix outside the checkout, scaffold an effect
+    # and an instrument with the installed keel CLI, build and test them through find_package(Keel)
+    # alone, and audit what was installed and what was built. The format validators are not on hosted
+    # runners, so those two steps report themselves skipped there.
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: SDK leg
+        shell: cmd
+        run: scripts\win-env.cmd python scripts\sdk_smoke.py
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Ninja
+        run: brew install ninja
+      - name: Configure, build, test (Guarded)
+        run: |
+          cmake --preset mac
+          cmake --build --preset mac-guarded
+          ctest --preset mac-guarded
+      - name: AddressSanitizer + UBSan (native arch)
+        run: |
+          cmake --preset mac-asan
+          cmake --build --preset mac-asan
+          ctest --preset mac-asan
+
+  linux-gcc:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build g++-13
+      - name: Configure, build, test (Guarded and Release)
+        env:
+          CC: gcc-13
+          CXX: g++-13
+        run: |
+          cmake --preset linux-gcc -DCMAKE_C_COMPILER=gcc-13 -DCMAKE_CXX_COMPILER=g++-13
+          cmake --build --preset linux-gcc-guarded
+          ctest --preset linux-gcc-guarded
+          cmake --build --preset linux-gcc-release
+          ctest --preset linux-gcc-release
+
+  linux-clang-18:
+    # KR-05 (2026-12-13): Ubuntu 24.04's own Clang 18 with its own libstdc++ 13, warnings as errors, both
+    # configurations. Clang 18 and libstdc++ 13 are what a Linux user has before installing anything;
+    # the job below runs a newer Clang. Framework only: products/ is outside KEEL, and on 2026-12-14
+    # some products did not yet build on Linux (-Wdouble-promotion). scripts/linux_cross.py checks the
+    # same build from Windows, without running it.
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build clang-18 lld-18 g++-13
+      - name: Configure, build, test (Guarded and Release)
+        run: |
+          cmake --preset linux-clang -DCMAKE_C_COMPILER=clang-18 -DCMAKE_CXX_COMPILER=clang++-18 -DKEEL_BUILD_PRODUCTS=OFF
+          cmake --build --preset linux-clang-guarded
+          ctest --preset linux-clang-guarded
+          cmake --build --preset linux-clang-release
+          ctest --preset linux-clang-release
+
+  linux-clang:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Clang 20 and Ninja
+        run: |
+          sudo apt-get update && sudo apt-get install -y ninja-build wget
+          wget -q https://apt.llvm.org/llvm.sh && chmod +x llvm.sh && sudo ./llvm.sh 20
+      - name: Guarded (-Wfunction-effects as error)
+        run: |
+          cmake --preset linux-clang -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20
+          cmake --build --preset linux-clang-guarded
+          ctest --preset linux-clang-guarded
+      - name: AddressSanitizer + UBSan
+        run: |
+          cmake --preset linux-clang-asan -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20
+          cmake --build --preset linux-clang-asan
+          ctest --preset linux-clang-asan
+      - name: ThreadSanitizer
+        run: |
+          cmake --preset linux-clang-tsan -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20
+          cmake --build --preset linux-clang-tsan
+          ctest --preset linux-clang-tsan
+      - name: RealtimeSanitizer
+        continue-on-error: true
+        run: |
+          cmake --preset linux-clang-rtsan -DCMAKE_C_COMPILER=clang-20 -DCMAKE_CXX_COMPILER=clang++-20
+          cmake --build --preset linux-clang-rtsan
+          ctest --preset linux-clang-rtsan

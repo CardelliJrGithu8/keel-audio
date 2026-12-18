@@ -1,0 +1,26 @@
+{
+  "date": "2026-09-11",
+  "platform": "Windows x64",
+  "cpu": "Intel Core i9-14900HX",
+  "gitHead": "188a0ba63575f550ba26b85779c77dd16cb01524",
+  "workingTreeDirty": true,
+  "scope": "unit spectral/CPU research; not a DAW or perceptual study",
+  "hashes": {
+    "keel/dsp/include/keel/dsp/adaa_clipper.hpp": "f29b5c2373c860f2e545eaf9bb79ab6a29ce84d996145c822bf599a7b72b76ce",
+    "keel/dsp/tests/adaa_clipper_test.cpp": "adc5f1358ef9cf29ecd02a9b07fa4a6d9e46350cab4f93c190c8b87b32c30ae8",
+    "keel/dsp/tests/adaa_quality_test.cpp": "a7ad60aa80707c44c5ee845a021a97dfe79a9e7b0425305065d3520b44b22e4d",
+    "keel/dsp/bench/adaa_clipper_bench.cpp": "400bd77a0b7a64c870895d750e4a7c655379d6a279d71bbb43384a4dc9b3ddcf",
+    "scripts/fixtures/adaa_sdk_probe.cpp": "40e330f3853100c5c203ccef8f87edfdcc1c47f69d25af224e83b6b690a57c36",
+    "tests/conformance/processor/processor_conformance_test.cpp": "5e046e7908b1e25144461280ee374c8053fdd0ffbcc7da249358ea0382602b7e",
+    "benchmarks/research/adaa-2026-09-11/clangcl-Guarded-quality.txt": "27a6bd6577ad1c04931683223098da35a72ed18e629e9c1cc1ea3822ebb65112",
+    "benchmarks/research/adaa-2026-09-11/clangcl-Release-adaa.json": "9633fa6980087f200060f707130d6e3f88afb8ea9e6fa83718d4b3573afd55ba",
+    "benchmarks/research/adaa-2026-09-11/clangcl-Release-memoryless.json": "4dd8e18cc548bd6d5cb0f1e6ed33896c3716a7c3fe012506694ff6e09f0873c1",
+    "benchmarks/research/adaa-2026-09-11/clangcl-Release-quality.txt": "27a6bd6577ad1c04931683223098da35a72ed18e629e9c1cc1ea3822ebb65112",
+    "benchmarks/research/adaa-2026-09-11/initial-quality-failure.txt": "fe743c6ddcb12ca5c3f93ebad73c126cc5b7db92f7b0e41a8472fb8586577901",
+    "benchmarks/research/adaa-2026-09-11/msvc-Guarded-quality.txt": "27a6bd6577ad1c04931683223098da35a72ed18e629e9c1cc1ea3822ebb65112",
+    "benchmarks/research/adaa-2026-09-11/msvc-Release-adaa.json": "cb03f715f31186a7d5379a8c2d74bb9ecaabc0b9d6e41b00350a7ddcd5bc4b4e",
+    "benchmarks/research/adaa-2026-09-11/msvc-Release-memoryless.json": "b9a978ca4522bc8da6479e542c654e06e4e24ef4cba7f258a2a05e0968b09c64",
+    "benchmarks/research/adaa-2026-09-11/msvc-Release-quality.txt": "27a6bd6577ad1c04931683223098da35a72ed18e629e9c1cc1ea3822ebb65112",
+    "benchmarks/research/adaa-2026-09-11/quality.csv": "cc43fd2f22804ad31998e6cbe78ae1576470e72650363d431dfef22faadef75f"
+  }
+}

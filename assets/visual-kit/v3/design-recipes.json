@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "kit": "material-kit-03",
+  "purpose": "Declarative composition plans, not a new runtime layout/import API or product design approval.",
+  "integration": {
+    "systems_api": "visual::systemWithId / visual::systemTheme",
+    "controls": "Existing native KEEL widgets; material looks change decoration only.",
+    "control_cells": "Place an opaque native theme Panel behind every control rectangle, including its labels. Set each knob's face with Knob::setDiameter(knob_face_dip); rect_dip also reserves native title/value space. These plans require ordinary layout/font checks when integrated.",
+    "header": "Reserve space for the product's canonical header. This public kit neither copies nor imports private header components.",
+    "text": "Keep labels and values on opaque native theme surfaces; panel artwork does not guarantee text contrast.",
+    "accessibility": "Retain native focus, disabled/checked state, semantics, gestures, value arcs and pointers. visual::highContrast disables artwork.",
+    "assets": "Use v3 manifest IDs and normalized crops; prepare/register full images on the control thread. Crop metadata saves no storage."
+  },
+  "recipes": [
+    {
+      "id": "titanium-luxury",
+      "title": "Titanium luxury console",
+      "system": "luxury",
+      "canvas_dip": [1000, 640],
+      "panel": {"asset": "aurora", "look": "artwork::PanelLook", "rect_dip": [24, 96, 952, 520], "opacity": 0.12},
+      "reserved_regions": [
+        {"kind": "header", "rect_dip": [0, 0, 1000, 72]},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 112, 904, 48], "purpose": "Section title and status text"},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 480, 904, 112], "purpose": "Parameter readouts, help and native action captions"}
+      ],
+      "controls": [
+        {"id": "amount", "type": "Knob", "rect_dip": [104, 208, 160, 184], "knob_face_dip": 128, "body_ratio": 0.74, "asset": "titanium", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "tone", "type": "Knob", "rect_dip": [288, 208, 160, 184], "knob_face_dip": 128, "body_ratio": 0.74, "asset": "titanium", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "mix", "type": "Knob", "rect_dip": [472, 208, 160, 184], "knob_face_dip": 128, "body_ratio": 0.74, "asset": "titanium", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "output", "type": "Slider", "rect_dip": [704, 208, 200, 40], "state_source": "native"},
+        {"id": "enabled", "type": "Toggle", "rect_dip": [704, 304, 200, 32], "state_source": "native"},
+        {"id": "reset", "type": "Button", "rect_dip": [776, 512, 128, 40], "state_source": "native"}
+      ],
+      "notes": "Use the restrained Aurora panel only beneath chrome; values remain native and are never baked into the cap. Control rectangles include caption space; budget uses the requested knob face diameter."
+    },
+    {
+      "id": "walnut-laboratory",
+      "title": "Walnut laboratory bench",
+      "system": "laboratory",
+      "canvas_dip": [1000, 640],
+      "panel": {"asset": "aurora", "look": "artwork::PanelLook", "rect_dip": [24, 96, 952, 520], "opacity": 0.08},
+      "reserved_regions": [
+        {"kind": "header", "rect_dip": [0, 0, 1000, 72]},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 112, 904, 48], "purpose": "Experiment title and units"},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 432, 904, 160], "purpose": "Native readout area, explanation and command row"}
+      ],
+      "controls": [
+        {"id": "coarse", "type": "Knob", "rect_dip": [104, 208, 160, 184], "knob_face_dip": 128, "body_ratio": 0.74, "asset": "walnut", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "fine", "type": "Knob", "rect_dip": [304, 232, 120, 144], "knob_face_dip": 88, "body_ratio": 0.74, "asset": "walnut", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "trim", "type": "Knob", "rect_dip": [464, 248, 80, 112], "knob_face_dip": 48, "body_ratio": 0.74, "asset": "walnut", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "level", "type": "Slider", "rect_dip": [656, 224, 248, 40], "state_source": "native"},
+        {"id": "monitor", "type": "Toggle", "rect_dip": [656, 304, 248, 32], "state_source": "native"},
+        {"id": "readout", "type": "Label", "rect_dip": [72, 456, 640, 80], "state_source": "native"},
+        {"id": "reset", "type": "Button", "rect_dip": [776, 512, 128, 40], "state_source": "native"}
+      ],
+      "notes": "Pair warm caps with existing Laboratory type and surfaces. Reserve the readout for real measurements; decorative panel pixels carry no measurement or state."
+    },
+    {
+      "id": "amber-classic",
+      "title": "Amber classic rack",
+      "system": "classic",
+      "canvas_dip": [1000, 640],
+      "panel": {"asset": "aurora", "look": "artwork::PanelLook", "rect_dip": [24, 96, 952, 520], "opacity": 0.10},
+      "reserved_regions": [
+        {"kind": "header", "rect_dip": [0, 0, 1000, 72]},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 112, 904, 48], "purpose": "Native section title and operating state"},
+        {"kind": "opaque-text-surface", "rect_dip": [48, 480, 904, 112], "purpose": "Native value readouts, help and actions"}
+      ],
+      "controls": [
+        {"id": "drive", "type": "Knob", "rect_dip": [104, 208, 160, 184], "knob_face_dip": 128, "body_ratio": 0.74, "asset": "amber", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "color", "type": "Knob", "rect_dip": [312, 208, 160, 184], "knob_face_dip": 128, "body_ratio": 0.74, "asset": "amber", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "blend", "type": "Knob", "rect_dip": [520, 208, 160, 184], "knob_face_dip": 128, "body_ratio": 0.74, "asset": "amber", "look": "artwork::KnobLook", "state_source": "native"},
+        {"id": "enabled", "type": "Toggle", "rect_dip": [744, 240, 160, 32], "state_source": "native"},
+        {"id": "reset", "type": "Button", "rect_dip": [776, 512, 128, 40], "state_source": "native"}
+      ],
+      "notes": "Keep the amber cap lighting static. The native pointer, origin/value arc, focus and checked track communicate every interactive state. These are geometry suggestions, not product parameter bindings."
+    }
+  ]
+}

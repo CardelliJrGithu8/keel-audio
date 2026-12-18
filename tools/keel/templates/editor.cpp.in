@@ -1,0 +1,106 @@
+#include <{{SNAKE}}/{{SNAKE}}_editor.hpp>
+
+#include <{{SNAKE}}/{{SNAKE}}.hpp>
+#include <keel/params/spec.hpp>
+#include <keel/params/table.hpp>
+
+#include <string>
+
+namespace {{NAMESPACE}} {
+
+void {{NAME}}Editor::build() {
+    using namespace keel::ui;
+    namespace params = keel::params;
+    namespace presets = keel::presets;
+
+    // The editor reflows when its window is resized: the header spreads, the controls panel takes the
+    // width and the meter the height, and it never goes below the size its controls need. For an
+    // editor that is magnified as a whole instead, set Resizing::Zoom (docs/UI_DESIGN.md §12).
+    SizePolicy sizing;
+    sizing.resizing = Resizing::Reflow;
+    setSizePolicy(sizing);
+
+    // The person's choice of style (docs/VISUAL_SYSTEM.md §16), offered before the tree is built so
+    // that the tree is built in it: this product's own look, then every one of Keel's visual systems
+    // (Bright Studio, Neon, Glass, Art Brut, Toy...), then high contrast. The picker is in the header;
+    // the choice is the person's, kept beside the presets and never in one. To give the product a
+    // look of its own, change `own` - or start it from a system (visual::systemTheme).
+    const Theme own = Theme::defaultDark();
+    appearance().offer(visualSystemChoices({"own", "{{DISPLAY}}", own}));
+
+    Scene& s = scene();
+    Panel& root = s.root().emplace<Panel>();
+    root.setId("editor");
+    root.setBorder(false);
+    root.setRadius(0.0f);
+    root.setBackground(theme::kColorBackground);
+    // The window everything stands on: in a visual system, its scenery under a veil words read on.
+    root.setGround(true);
+    LayoutStyle rs;
+    rs.direction = FlexDirection::Column;
+    rs.padding = Edges::uniform(14.0f);
+    rs.gap = 12.0f;
+    rs.grow = 1.0f;
+    rs.alignSelf = Align::Stretch;
+    rs.alignItems = Align::Stretch;
+    root.setLayout(rs);
+
+    // Header: title on the left, the style and bypass on the right.
+    Element& header = root.emplace<Element>();
+    header.layoutStyle().alignItems = Align::Center;
+    header.layoutStyle().gap = 14.0f;
+    header.emplace<Label>("{{DISPLAY}}", theme::kFontTitle);
+    Element& spacer = header.emplace<Element>();
+    spacer.layoutStyle().grow = 1.0f;
+    header.emplace<AppearancePicker>(appearance(), "Style");
+    Toggle& bypass = header.emplace<Toggle>("Bypass");
+    static_cast<void>(parameters().bind(bypass, params::kBypassId));
+
+    // The presets on a row of their own, with room for every button: < name > Browse Save, then KEEP,
+    // EXPORT BANK and IMPORT BANK (docs/PRESETS.md §4). Beside the title, the bar and anything else a
+    // product puts in the header would take the room from each other.
+    Element& presetRow = root.emplace<Element>();
+    presetRow.setId("presets");
+    presetRow.layoutStyle().alignItems = Align::Center;
+    presets_ = &presetRow.emplace<PresetBar>(instance(), presets::Library::Config{{{NAME}}::factoryPresets(), std::string(), true});
+    presets_->setPreferredFold(PresetBar::Fold::None);
+
+    // Body: one knob per visible parameter, then the output meter.
+    Element& body = root.emplace<Element>();
+    body.layoutStyle().gap = 12.0f;
+    body.layoutStyle().alignItems = Align::Stretch;
+    body.layoutStyle().grow = 1.0f;
+    Panel& controls = body.emplace<Panel>();
+    controls.setId("controls");
+    LayoutStyle cs;
+    cs.padding = Edges::uniform(12.0f);
+    cs.gap = 14.0f;
+    cs.alignItems = Align::Center;
+    cs.grow = 1.0f;
+    controls.setLayout(cs);
+    for (const params::Spec& spec : {{NAME}}::table().descriptors()) {
+        if ((spec.flags & params::Hidden) != 0u) {
+            continue;
+        }
+        Knob& knob = controls.emplace<Knob>();
+        knob.setDiameter(52.0f);
+        static_cast<void>(parameters().bind(knob, spec.id));
+        knobs_.push_back(&knob);
+    }
+
+    Panel& output = body.emplace<Panel>();
+    output.setId("output");
+    LayoutStyle os;
+    os.direction = FlexDirection::Column;
+    os.padding = Edges::uniform(12.0f);
+    os.gap = 6.0f;
+    os.alignItems = Align::Center;
+    output.setLayout(os);
+    output.emplace<Label>("Out", theme::kFontSmall, theme::kColorTextMuted);
+    meter_ = &output.emplace<Meter>(2);
+    meter_->layoutStyle().grow = 1.0f;
+    meter_->layoutStyle().minHeight = 120.0f;
+    meters().bind(*meter_);
+}
+
+} // namespace {{NAMESPACE}}

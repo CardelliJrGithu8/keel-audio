@@ -1,0 +1,34 @@
+{
+  "name": "freetype",
+  "version": "2.14.3",
+  "upstream": "https://freetype.org (mirror https://github.com/freetype/freetype)",
+  "source": "https://github.com/freetype/freetype/archive/refs/tags/VER-2-14-3.tar.gz",
+  "sha256": "dc49de6b01a266eef4876a4dd34d9842c475d3e28ff2eff63bd2fb760ab56261",
+  "license": "FreeType License (FTL)",
+  "license_file": "LICENSE.TXT",
+  "ships": true,
+  "used_by": "keel/ui/text (glyph rasterisation behind GlyphRasterizer; private)",
+  "kept": [
+    "include/**",
+    "src/{base,truetype,sfnt,smooth,autofit,psnames,cff,psaux,pshinter}/*.c and *.h",
+    "LICENSE.TXT",
+    "docs/FTL.TXT as FTL.TXT"
+  ],
+  "removed": [
+    "builds",
+    "devel",
+    "docs (except FTL.TXT)",
+    "objs",
+    "subprojects",
+    "tests",
+    "src/{bdf,bzip2,cache,cid,dlg,gxvalid,gzip,lzw,otvalid,pcf,pfr,raster,sdf,svg,tools,type1,type42,winfonts}",
+    "build files"
+  ],
+  "added": [
+    "keel/keel_ftoption.h: copy of include/freetype/config/ftoption.h with ENVIRONMENT_PROPERTIES, USE_LZW, USE_ZLIB, MAC_FONTS, INCREMENTAL and SVG undefined",
+    "keel/keel_ftmodule.h: the module list (autofit, truetype, cff, psaux, psnames, pshinter, sfnt, smooth)"
+  ],
+  "patches": [],
+  "vendored": "2026-09-04",
+  "notes": "LICENSE.TXT states the dual FTL/GPLv2 offer and points at FTL.TXT, which is the full FreeType Licence text; Keel takes the FTL, so both files ship in the notices."
+}

@@ -1,0 +1,86 @@
+{
+  "platform": "Windows x64",
+  "ctest": {
+    "msvc-Guarded": 47,
+    "msvc-Release": 47,
+    "clangcl-Guarded": 47,
+    "clangcl-Release": 47,
+    "asan-Guarded": 46
+  },
+  "dsp_harness": {
+    "msvc-Guarded": {
+      "passed": 47,
+      "skipped": 0
+    },
+    "msvc-Release": {
+      "passed": 46,
+      "skipped": 1
+    },
+    "clangcl-Guarded": {
+      "passed": 47,
+      "skipped": 0
+    },
+    "clangcl-Release": {
+      "passed": 46,
+      "skipped": 1
+    }
+  },
+  "release_skip": "Existing allocation-interposition-only AdaaClipper test requires Guarded.",
+  "odr": {
+    "msvc-Guarded": "passed",
+    "msvc-Release": "passed",
+    "clangcl-Guarded": "passed",
+    "clangcl-Release": "passed"
+  },
+  "sdk": {
+    "passed": 315,
+    "skipped": 4,
+    "failed": 0,
+    "text_files": 440,
+    "public_headers": 218,
+    "fragments": 5,
+    "licenses": 9
+  },
+  "quality_rows": 576,
+  "response_rows": 60,
+  "reduction_4x_adaa_vs_1x_memoryless_db": {
+    "hard": {
+      "min": 22.243167,
+      "max": 51.203797
+    },
+    "soft": {
+      "min": 15.05534,
+      "max": 66.815537
+    },
+    "linear_folder": {
+      "min": 22.24644,
+      "max": 53.061858
+    },
+    "cubic_folder": {
+      "min": 14.35029,
+      "max": 63.656959
+    }
+  },
+  "improvement_adaa_vs_same_factor_memoryless_db": {
+    "2": {
+      "min": 1.2321219999999968,
+      "max": 19.512489000000002
+    },
+    "4": {
+      "min": 0.24448399999999992,
+      "max": 25.077596
+    }
+  },
+  "response_max_complex_error": 7.03362833e-07,
+  "max_peak": 1.301020145,
+  "negative_control": {
+    "failed_assertions": 6895,
+    "passed_assertions": 5454,
+    "log": "post-decimation-negative.log"
+  },
+  "iteration_repairs": [
+    "Initial example used higher-ring audio scratch; compile rejected missing dependency. Switched to existing base aligned storage without adding a dependency.",
+    "Initial MSVC Guarded CLI docs-site test caught an isolated cp1252 en dash in the prior cubic guide. Repaired to UTF-8; full rerun passed.",
+    "MSVC Release caught an assertion-only local variable in the new processor fixture. Marked maybe_unused; rebuilt and reran all four legs."
+  ]
+}

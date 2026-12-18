@@ -1,0 +1,3 @@
+{"outputDevice": "Speakers", "inputDevice": "", "sampleRate": 48000, "bufferFrames": 256, "outputChannels": 2,
+ "inputChannels": 0, "exclusive": false, "midiInput": "", "midiOutput": "", "tempo": 120, "workers": 2,
+ "session": "last.keelsession"}

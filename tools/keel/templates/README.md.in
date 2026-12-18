@@ -1,0 +1,140 @@
+# {{DISPLAY}}
+
+{{#IN_TREE}}
+A Keel {{KIND}} scaffolded by `keel new {{NAME}}` (docs/TOOLING.md). Registry name `{{MODEL}}`,
+product id `{{ID}}`, vendor {{VENDOR}}.
+{{/IN_TREE}}
+{{#EXTERNAL}}
+A Keel {{KIND}} scaffolded by `keel new {{NAME}} --external`, built against an installed Keel SDK
+(Keel's docs/SDK.md) rather than inside Keel's source tree. Registry name `{{MODEL}}`, product id
+`{{ID}}`, vendor {{VENDOR}}. It asks for Keel {{KEEL_VERSION}}: within 0.x a newer minor version may
+change the API, so moving to one is a deliberate step.
+
+```
+cmake -S . -B build -G "Ninja Multi-Config" -DCMAKE_PREFIX_PATH=<Keel SDK prefix>
+cmake --build build --config Release
+ctest --test-dir build -C Release
+```
+
+Build in `Guarded` (checks and the realtime guard on) or `Release`: those are the configurations an
+SDK is installed in, and a configuration without a matching SDK build is refused at compile time.
+{{/EXTERNAL}}
+
+```
+include/{{SNAKE}}/{{SNAKE}}.hpp     the model: parameter table, spec, the modulation matrix, configure/process
+src/{{SNAKE}}.cpp                  its implementation and the render-registry hook
+presets/*.keelpreset               factory presets (docs/PRESETS.md); embedded into the editor library
+tests/{{SNAKE}}_test.cpp           conformance through the offline host (ctest keel_{{SNAKE}}_tests)
+{{#EDITOR}}
+tests/{{SNAKE}}_editor_test.cpp    the editor follows host automation (ctest keel_{{SNAKE}}_editor_tests, UI builds)
+{{/EDITOR}}
+bench/{{SNAKE}}_bench.cpp          block cost (keel_{{SNAKE}}_bench --json ...)
+CMakeLists.txt                     the library, tests, bench, .clap, .vst3 and standalone app targets
+scenarios/preview.json             audible example with automation by stable parameter ID
+preview.py                        render a preset, save state and collect validation evidence
+```
+
+## Targets
+
+| Target | Output |
+|---|---|
+{{#IN_TREE}}
+| `keel_{{SNAKE}}_tests` | `<build>/products/{{SNAKE}}/<Config>/keel_{{SNAKE}}_tests` |
+| `keel_{{SNAKE}}_bench` | `<build>/products/{{SNAKE}}/<Config>/keel_{{SNAKE}}_bench` |
+{{/IN_TREE}}
+{{#EXTERNAL}}
+| `keel_{{SNAKE}}_tests` | `<build>/<Config>/keel_{{SNAKE}}_tests` |
+| `keel_{{SNAKE}}_bench` | `<build>/<Config>/keel_{{SNAKE}}_bench` |
+| `keel_render_tool` | `<build>/tools/<Config>/keel-render` |
+{{/EXTERNAL}}
+| `keel_{{SNAKE}}_clap`, `keel_{{SNAKE}}_vst3` | `<build>/plugins/<Config>/{{DISPLAY}}.clap`, `.vst3` |
+| `keel_{{SNAKE}}_app` | `<build>/apps/<Config>/{{KEBAB}}` |
+
+`keel_render_tool` builds the `keel-render` binary that `keel profile`, `trace`, `validate` and
+`params` run; `keel_render` is the renderer library, and rebuilding it alone leaves the binary
+hosting this product's parameter table as it was at link time. A stale binary refuses to render
+rather than rendering the old model (docs/TOOLING.md).
+
+## Checks
+
+### First audible preview (Windows PowerShell)
+
+Build the product in Guarded first. Set `$keel` to the installed SDK's
+`share/keel/tools/keel/keel.py` (or the checkout's `tools/keel/keel.py` for an in-tree product).
+From this product directory:
+
+```powershell
+python preview.py --keel $keel --build-dir build --config Guarded --out build/preview/first
+```
+
+For an in-tree product, pass the framework's build directory instead. The output directory must
+be new. The script exports parameter identities, loads `presets/Init.keelpreset`, renders the
+scenario with automation, saves `state.json` and `stats.json`, and writes
+`validation/report.json`. An effect gets deterministic noise as input; an instrument gets notes.
+Listen to `preview.wav`. No audio device or DAW is opened by the script.
+
+Times in `scenarios/preview.json` are seconds and parameter values use the parameter's plain units,
+not normalized 0..1. Use `parameters.json` for IDs, ranges and units. Change `--preset` to load
+`presets/{{SECOND_PRESET}}.keelpreset`; scenario automation takes precedence when its points arrive.
+To hear only the preset's values, remove the automation lanes from the scenario first.
+
+After building Release, create a separate run and a local package:
+
+```powershell
+python preview.py --keel $keel --build-dir build --config Release --out build/preview/release --package
+```
+
+Packaging requires both formats and the standalone executable; its version comes from the built
+model's parameter export. It creates a ZIP and hash manifest under `package/`. Packaging does not
+sign or install anything. `--package` is rejected in Guarded. Validation is explicitly `partial`:
+this walkthrough skips external format validators; real DAWs, editor interaction and hardware
+still need separate acceptance tests. Failed runs retain their partial output for diagnosis.
+
+### Product and format checks
+
+On native Windows, the VST3 target generates `Contents/Resources/moduleinfo.json` from the built
+factory and registers a metadata consistency test with CTest. `KEEL_VST3_MODULEINFO=OFF` disables
+generation for cross-compilation; regenerate metadata on the target machine before packaging.
+The generated file is included by `keel package`.
+
+{{#EXTERNAL}}
+```
+ctest --test-dir build -C Release                  conformance through the offline host
+build/Release/keel_{{SNAKE}}_bench --json out.json   block cost
+cmake --build build --config Guarded
+keel validate {{MODEL}} --build-dir build --config Guarded
+keel profile {{MODEL}} --build-dir build --config Release
+keel trace {{MODEL}} --build-dir build --config Guarded
+keel params export {{MODEL}} --format md --build-dir build
+```
+
+Put `<SDK prefix>/share/keel/tools/keel` on PATH for `keel`, or use
+`python "<SDK prefix>/share/keel/tools/keel/keel.py"` in its place. Always select this product's
+build directory with `--build-dir` (or `KEEL_BUILD_DIR`). The generated `keel_render_tool` hosts
+this product and the three built-in diagnostic models. Register any additional models before
+`keel_add_render_tool()` at the end of CMakeLists.txt. `-DKEEL_BUILD_TOOLS=OFF` omits the tool.
+
+`validate` needs clap-validator and the VST3 SDK validator installed separately; use
+`--no-clap --no-vst3` for Keel's offline validation alone. `trace` needs the Guarded configuration
+of both SDK and product. The rules below apply all the same.
+{{/EXTERNAL}}
+{{#IN_TREE}}
+```
+keel validate {{MODEL}}          the Keel validator host, clap-validator, the VST3 validator
+keel profile {{MODEL}}           block times against the budget (Release)
+keel trace {{MODEL}}             realtime violations with call stacks (Guarded)
+keel params export {{MODEL}} --format md
+keel package "{{DISPLAY}}" --app {{KEBAB}} --version 0.1.0
+{{KEBAB}} --preset presets/Init.keelpreset   the standalone app with a preset
+```
+{{/IN_TREE}}
+
+Rules that apply to the model: docs/REALTIME_SAFETY.md (nothing in `process()` allocates, locks or
+blocks; control-rate parameters are read on the absolute control grid), docs/MODULATION.md (the
+matrix is edited on the Control thread and published as a plan), docs/CODING_STANDARD.md.
+
+The model reads the parameter lanes the instance renders and never publishes a parameter snapshot:
+`processor::Instance` does, after every block and every flush (ADR-0007), which is how the host's
+automation reaches the editor's controls. Code that calls `publishSnapshot()` from `process()` would
+publish twice for nothing; a `params::Pipeline` used outside an Instance is the one case that needs
+its own publication.

@@ -1,0 +1,78 @@
+[
+  {
+    "mode": "RGBA",
+    "pixels": [
+      1254,
+      1254
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_all_bbox": [
+      0,
+      0,
+      1236,
+      1252
+    ],
+    "alpha_at_least_8_bbox": [
+      104,
+      95,
+      1148,
+      1156
+    ],
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "file": "knob-jade-v4.png"
+  },
+  {
+    "mode": "RGBA",
+    "pixels": [
+      1254,
+      1254
+    ],
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_all_bbox": [
+      33,
+      20,
+      1208,
+      1210
+    ],
+    "alpha_at_least_8_bbox": [
+      64,
+      67,
+      1177,
+      1198
+    ],
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "file": "knob-ruby-v4.png"
+  },
+  {
+    "mode": "RGB",
+    "pixels": [
+      1254,
+      1254
+    ],
+    "file": "panel-nocturne-v4.png"
+  },
+  {
+    "mode": "RGB",
+    "pixels": [
+      1254,
+      1254
+    ],
+    "file": "panel-chalk-v4.png"
+  }
+]

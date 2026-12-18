@@ -1,0 +1,14 @@
+keel-install-record 1
+product com.example.seed
+name Seed
+vendor Example
+version 1.0.0
+root vst3 C:\Program Files\Common Files\VST3
+root clap C:\Program Files\Common Files\CLAP
+root product C:\Program Files\Example\Seed
+file vst3 21 157bbbb061c5e8f704cdc34bc6d40856dac2cc76e47ff896dfb13408399ae0fa Seed.vst3/Contents/x86_64-win/Seed.vst3
+file clap 21 e1efcb227852a43676e3be622fe53951c8141c76d3d85ed2c72d6bc44d125357 Seed.clap
+directory C:\Program Files\Example
+directory C:\Program Files\Example\Seed
+shortcut C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Example\Seed.lnk
+shortcut-directory C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Example

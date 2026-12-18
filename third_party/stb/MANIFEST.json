@@ -1,0 +1,28 @@
+{
+  "name": "stb",
+  "version": "stb_image 2.30, stb_image_write 1.16 (nothings/stb commit 2c980bb59875b0d32144a71867fbdebb2f77cd20, 2026-08-02)",
+  "upstream": "https://github.com/nothings/stb",
+  "source": "https://raw.githubusercontent.com/nothings/stb/2c980bb59875b0d32144a71867fbdebb2f77cd20/",
+  "sha256": {
+    "stb_image.h": "594c2fe35d49488b4382dbfaec8f98366defca819d916ac95becf3e75f4200b3",
+    "stb_image_write.h": "cbd5f0ad7a9cf4468affb36354a1d2338034f2c12473cf1a8e32053cb6914a05",
+    "LICENSE": "bebfe904b14301657e4e5d655c811d51fd31b97c455b9cc2d8600d6bac6cff63"
+  },
+  "license": "MIT (dual-licensed with public domain; Keel uses the MIT option)",
+  "license_file": "LICENSE",
+  "ships": true,
+  "used_by": "keel/image (PNG, JPEG, BMP, TGA, GIF, PSD, PNM decoding and PNG encoding behind keel::image); size limits are enforced by keel::image before any decode",
+  "kept": [
+    "stb_image.h",
+    "stb_image_write.h",
+    "LICENSE"
+  ],
+  "added": [
+    "keel_stb_impl.c (Keel's implementation translation unit: STBI_NO_STDIO, STBI_NO_HDR, STBI_NO_PIC, STBI_NO_LINEAR, STBI_MAX_DIMENSIONS 32768)"
+  ],
+  "removed": [
+    "everything else in the repository"
+  ],
+  "patches": [],
+  "vendored": "2026-09-04"
+}

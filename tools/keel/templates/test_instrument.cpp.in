@@ -1,0 +1,174 @@
+// {{DISPLAY}}: conformance through the offline host (docs/TESTING.md). A valid, registered spec
+// with a note port; silence until the first note, sound while held, silence again after the
+// release; clean renders (no realtime violations, allocations or non-finite samples) that are
+// identical for every block plan.
+
+#include <{{SNAKE}}/{{SNAKE}}.hpp>
+
+#include <keel/presets/library.hpp>
+#include <keel/processor/instance.hpp>
+#include <keel/processor/spec.hpp>
+#include <keel/render/block_plan.hpp>
+#include <keel/render/golden.hpp>
+#include <keel/render/registry.hpp>
+#include <keel/render/renderer.hpp>
+#include <keel/render/timeline.hpp>
+#include <keel/testing/test.hpp>
+
+#include <cmath>
+#include <cstdio>
+#include <memory>
+#include <string>
+#include <vector>
+
+using namespace keel;
+using {{NAMESPACE}}::{{NAME}};
+
+namespace {
+
+constexpr double kRate = 48000.0;
+constexpr base::Frames kMax = 512;
+constexpr std::int64_t kFrames = 48000;
+
+struct Rig {
+    base::NonRealtime nrt;
+    processor::HostLink link;
+    std::unique_ptr<processor::Instance> instance;
+    processor::BusConfig bus;
+    bool ready = false;
+
+    explicit Rig(processor::RenderMode mode = processor::RenderMode::Offline)
+        : instance(processor::Instance::create<{{NAME}}>(nrt, link)), bus{audio::ChannelLayout::stereo(), true} {
+        processor::Configure configure;
+        configure.sampleRate = kRate;
+        configure.maxFrames = kMax;
+        configure.buses = std::span<const processor::BusConfig>(&bus, 1);
+        configure.mode = mode;
+        configure.nrt = &nrt;
+        // Evaluated unconditionally: KEEL_ASSERT compiles to nothing in Release builds.
+        ready = instance->configure(configure).ok() && instance->activate().ok();
+    }
+
+    [[nodiscard]] std::uint32_t index(params::Id id) const { return instance->parameters().indexOf(id).value_or(0); }
+};
+
+render::AudioFile renderWith(Rig& rig, const render::BlockPlan& plan, render::Timeline timeline, std::int64_t frames,
+                             render::RenderStats* statsOut = nullptr) {
+    timeline.sort();
+    render::RenderOptions options;
+    options.realtimeCheck = true;
+    render::AudioFile input;
+    render::AudioFile output;
+    render::RenderStats stats;
+    std::string error;
+    if (!rig.ready) {
+        std::printf("rig not ready: configure or activate failed\n");
+        return output;
+    }
+    if (!render::render(*rig.instance, plan, timeline, options, input, frames, output, stats, error)) {
+        std::printf("render failed: %s\n", error.c_str());
+        return render::AudioFile{};
+    }
+    if (statsOut != nullptr) {
+        *statsOut = stats;
+    }
+    return output;
+}
+
+float rms(const std::vector<float>& samples, std::size_t from, std::size_t to) {
+    double sum = 0.0;
+    to = to < samples.size() ? to : samples.size();
+    for (std::size_t i = from; i < to; ++i) {
+        sum += static_cast<double>(samples[i]) * samples[i];
+    }
+    return to > from ? static_cast<float>(std::sqrt(sum / static_cast<double>(to - from))) : 0.0f;
+}
+
+/// A held chord with a short solo before it and staggered releases: every voice path is exercised.
+render::Timeline score(const Rig& rig) {
+    render::Timeline timeline;
+    timeline.point(0, rig.index({{NAME}}::kLevelId), -15.0f); // four voices and the LFO's swing stay below full scale
+    timeline.noteOn(480, 60, 0.8f);
+    timeline.noteOff(12000, 60);
+    timeline.noteOn(12005, 48, 0.7f); // between two control ticks
+    timeline.noteOn(12005, 55, 0.7f);
+    timeline.noteOn(12005, 64, 0.7f);
+    timeline.noteOn(12005, 67, 0.9f);
+    timeline.point(20005, rig.index({{NAME}}::kWaveformId), 0.0f); // Sine
+    timeline.noteOff(24000, 48);
+    timeline.noteOff(24001, 55);
+    timeline.noteOff(24100, 64);
+    timeline.noteOff(24300, 67);
+    return timeline;
+}
+
+} // namespace
+
+KEEL_TEST({{SNAKE}}_spec_is_valid_and_registered) {
+    const processor::Spec& spec = {{NAME}}::spec();
+    KEEL_CHECK(processor::isValid(spec));
+    KEEL_CHECK_EQ(spec.busCount(processor::BusDirection::Output), 1u);
+    KEEL_CHECK_EQ(spec.notePorts.size(), std::size_t{1});
+    KEEL_CHECK_EQ({{NAME}}::table().size(), 4u);
+    {{NAMESPACE}}::register{{NAME}}();
+    base::NonRealtime nrt;
+    processor::HostLink link;
+    KEEL_CHECK(render::createInstance("{{MODEL}}", nrt, link, {}) != nullptr);
+}
+
+KEEL_TEST({{SNAKE}}_notes_sound_and_release) {
+    Rig rig;
+    render::RenderStats stats;
+    const render::AudioFile out = renderWith(rig, render::BlockPlan::fixed(kMax), score(rig), kFrames, &stats);
+    KEEL_REQUIRE_EQ(out.numChannels(), 2u);
+    KEEL_CHECK(out.channels[0] == out.channels[1]); // the same signal on every channel
+    KEEL_CHECK_EQ(stats.rtViolations, 0u);
+    KEEL_CHECK_EQ(stats.allocations, 0u);
+    KEEL_CHECK_EQ(stats.nonFiniteSamples, 0u);
+
+    const std::vector<float>& s = out.channels[0];
+    KEEL_CHECK_EQ(rms(s, 0, 480), 0.0f);                 // silence before the first note
+    const float solo = rms(s, 2400, 12000);              // one voice, after its 10 ms attack
+    const float chord = rms(s, 14400, 24000);            // four voices
+    KEEL_CHECK(solo > 0.01f);
+    KEEL_CHECK(chord > solo);
+    KEEL_CHECK_EQ(rms(s, 40000, 48000), 0.0f);           // every release (200 ms) has ended
+    std::printf("solo rms %.4f, chord rms %.4f, peak %.4f\n", static_cast<double>(solo), static_cast<double>(chord),
+                static_cast<double>(stats.peak));
+}
+
+KEEL_TEST({{SNAKE}}_renders_are_independent_of_the_block_plan) {
+    Rig reference;
+    const render::AudioFile expected = renderWith(reference, render::BlockPlan::fixed(kMax), score(reference), kFrames);
+    const render::BlockPlan plans[] = {
+        render::BlockPlan::fixed(37),
+        render::BlockPlan::sequence({1, 7, 64, 100, 512, 3, 0, 31}),
+        render::BlockPlan::random(1, kMax, 7),
+        render::BlockPlan::pathological(kMax),
+    };
+    for (const render::BlockPlan& plan : plans) {
+        Rig rig;
+        const render::AudioFile actual = renderWith(rig, plan, score(rig), kFrames);
+        const render::Comparison comparison = render::compare(actual, expected, render::Tolerance::exact());
+        if (!comparison.equal) {
+            std::printf("plan %s: %s\n", plan.describe().c_str(), comparison.describe().c_str());
+        }
+        KEEL_CHECK(comparison.equal);
+    }
+    Rig realtime(processor::RenderMode::Realtime);
+    const render::AudioFile live = renderWith(realtime, render::BlockPlan::fixed(kMax), score(realtime), kFrames);
+    KEEL_CHECK(render::compare(live, expected, render::Tolerance::exact()).equal);
+}
+
+KEEL_TEST({{SNAKE}}_factory_presets_load) {
+    const std::span<const presets::FactoryPreset> table = {{NAME}}::factoryPresets();
+    KEEL_REQUIRE_EQ(table.size(), std::size_t{2});
+    KEEL_CHECK(table[0].name == "Init");
+    Rig rig;
+    KEEL_REQUIRE(rig.ready);
+    for (const presets::FactoryPreset& preset : table) {
+        KEEL_CHECK(presets::loadBytes(*rig.instance, preset.bytes).ok());
+    }
+    KEEL_CHECK(presets::findFactoryPreset(table, "Init") == &table[0]);
+    KEEL_CHECK(presets::findFactoryPreset(table, "none") == nullptr);
+}

@@ -1,0 +1,42 @@
+{
+  "platform": "Windows x64",
+  "curve_bytes": 2584,
+  "channel_bytes": 16,
+  "ctest": {
+    "codex-review-msvc-Guarded": 47,
+    "codex-review-msvc-Release": 47,
+    "codex-review-clangcl-Guarded": 47,
+    "codex-review-clangcl-Release": 47,
+    "asan-Guarded": 46
+  },
+  "odr": {
+    "codex-review-msvc-Guarded": "passed",
+    "codex-review-msvc-Release": "passed",
+    "codex-review-clangcl-Guarded": "passed",
+    "codex-review-clangcl-Release": "passed"
+  },
+  "sdk": {
+    "passed": 247,
+    "skipped": 4,
+    "failed": 0,
+    "text_files": 438,
+    "public_headers": 217,
+    "fragments": 5,
+    "licenses": 9
+  },
+  "quality_rows": 48,
+  "reduction_db": {
+    "hard": {
+      "min": 6.918269,
+      "max": 17.376464
+    },
+    "folding": {
+      "min": 6.858902,
+      "max": 20.101327
+    }
+  },
+  "negative_control": {
+    "failed_assertions": 4,
+    "log": "global-prefix-negative.log"
+  }
+}
