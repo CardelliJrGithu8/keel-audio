@@ -74,6 +74,22 @@ waveshaping, rate conversion, loudness metering, the reverb and the stream sampl
 `docs/`. Some documents keep the dated notes they were written with, including mentions of the
 Cardelli Plugins products that drove a feature. Those products are not part of this repository.
 
+## Platform status and known issues
+
+Windows with MSVC is the supported platform. The Guarded and Release builds and their tests pass
+there, locally and on GitHub's hosted Windows runners, as does the SDK install-and-consume leg.
+
+The other CI legs do not pass yet. Pushes and pull requests skip them; run them by hand from the
+Actions tab ("Run workflow"). Fixes are welcome:
+
+- **clang-cl and Clang 20** (Windows and Linux): `-Wfunction-effects` reports a `nonblocking`
+  attribute that does not match its declaration, at `keel/graph/src/builtin_nodes.cpp:84` and
+  `keel/graph/src/oversample_group.cpp:298`.
+- **GCC 13** (Linux): `ops_test.cpp:93` fails with a conversion error under `-Werror`.
+- **Clang 18** (Linux): the `dsp_allpass_runs` tests fail.
+- **macOS**: not yet built on a hosted runner.
+- **ODR audit** (Windows MSVC): the audit step fails on the hosted runner.
+
 ## Licence
 
 Keel is dual-licensed:

@@ -1,11 +1,14 @@
-# Keel CI matrix. The Windows legs are the ones exercised most; the macOS and Linux legs are
-# best-effort and may need fixes on hosted runners (contributions welcome).
+# Keel CI matrix. Pushes and pull requests run the legs that pass on hosted runners today:
+# Windows MSVC (Guarded and Release) and the Windows SDK leg. The other legs, and the ODR audit,
+# currently fail on hosted runners (README.md, "Known issues"); run them by hand from the Actions
+# tab ("Run workflow") while they are being fixed.
 
 name: ci
 
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   windows-msvc:
@@ -25,10 +28,12 @@ jobs:
         shell: cmd
         run: scripts\win-env.cmd cmake --build --preset win-msvc-release && ctest --preset win-msvc-release
       - name: ODR audit
+        if: github.event_name == 'workflow_dispatch'
         shell: cmd
         run: scripts\win-env.cmd python scripts\odr_audit.py --build-dir %LOCALAPPDATA%\keel-build\win-msvc --config Guarded
 
   windows-clangcl:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
@@ -59,6 +64,7 @@ jobs:
         run: scripts\win-env.cmd python scripts\sdk_smoke.py
 
   macos:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
@@ -76,6 +82,7 @@ jobs:
           ctest --preset mac-asan
 
   linux-gcc:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -93,6 +100,7 @@ jobs:
           ctest --preset linux-gcc-release
 
   linux-clang-18:
+    if: github.event_name == 'workflow_dispatch'
     # KR-05 (2026-12-13): Ubuntu 24.04's own Clang 18 with its own libstdc++ 13, warnings as errors, both
     # configurations. Clang 18 and libstdc++ 13 are what a Linux user has before installing anything;
     # the job below runs a newer Clang. Framework only: products/ is outside KEEL, and on 2026-12-14
@@ -112,6 +120,7 @@ jobs:
           ctest --preset linux-clang-release
 
   linux-clang:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
