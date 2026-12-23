@@ -99,8 +99,8 @@ def build(root: pathlib.Path, version: str) -> tuple[dict, list[dict]]:
         "type": "framework",
         "name": "Keel",
         "version": version,
-        # Dual-licensed: GPL-3.0-only (LICENSE) or a commercial licence (COMMERCIAL.md).
-        "licenses": [{"expression": "GPL-3.0-only OR LicenseRef-Cardelli-Commercial"}],
+        # Dual-licensed: LicenseRef-Cardelli-Noncommercial-1.0 (LICENSE) or a commercial licence (COMMERCIAL.md).
+        "licenses": [{"expression": "LicenseRef-Cardelli-Noncommercial-1.0 OR LicenseRef-Cardelli-Commercial"}],
         "supplier": {"name": "Cardelli Plugins"},
     }
     notice = copyright_notice(root)

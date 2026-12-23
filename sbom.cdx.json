@@ -9,12 +9,13 @@
       "version": "0.1.0",
       "licenses": [
         {
-          "expression": "GPL-3.0-only OR LicenseRef-Cardelli-Commercial"
+          "expression": "LicenseRef-Cardelli-Noncommercial-1.0 OR LicenseRef-Cardelli-Commercial"
         }
       ],
       "supplier": {
         "name": "Cardelli Plugins"
-      }
+      },
+      "copyright": "Copyright (c) 2026 Cardelli Plugins"
     },
     "tools": {
       "components": [

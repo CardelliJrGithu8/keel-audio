@@ -33,19 +33,18 @@ architecture has rules that are easier to discuss before the code is written. Th
 - **Documents.** If a change alters behaviour that a document describes, update the document in the
   same pull request.
 - **Dependencies.** New third-party dependencies need a strong case (`docs/DEPENDENCIES.md`). They must
-  be permissively licensed and compatible with the GPLv3.
+  be permissively licensed and compatible with both the noncommercial and paid commercial terms.
 
 ## Contributor terms
 
-Keel is dual-licensed: GPLv3 for everyone, and a commercial licence that Cardelli Plugins
-grants to companies shipping closed-source products. To keep both possible, every contribution has to
-be offered under terms that let Cardelli Plugins include it in both.
+Cardelli Plugins offers this project for free noncommercial use and under paid
+commercial licences. Contributions must permit both uses.
 
 By opening a pull request, you agree that:
 
 1. You wrote the contribution yourself, or you otherwise have the right to submit it under these
    terms. If your employer has rights in your work, you have its permission.
-2. You license your contribution to the public under the GPLv3, the same as the rest of the project.
+2. You license your contribution to the public under the [Cardelli Noncommercial License 1.0](LICENSE).
 3. You also grant Cardelli Plugins a perpetual, worldwide, non-exclusive, royalty-free, irrevocable
    licence to use, modify, sublicense and distribute your contribution under any licence, including
    the commercial licence. This includes a licence under any patent claims of yours that the
@@ -55,5 +54,5 @@ By opening a pull request, you agree that:
 State in the pull request description: "I agree to the contributor terms in CONTRIBUTING.md."
 A pull request without that sentence cannot be merged.
 
-Do not submit code copied from other projects unless its licence is compatible with the GPLv3 and you
+Do not submit code copied from other projects unless its licence is compatible with both the noncommercial and paid commercial terms and you
 say where it came from.

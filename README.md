@@ -1,5 +1,7 @@
 # Keel
 
+**Free for noncommercial use only.** Commercial use requires a [paid licence](COMMERCIAL.md).
+
 Keel is a C++20 framework for building audio products: CLAP and VST3 plug-ins, standalone
 applications, instruments, samplers, and granular and spectral processors. It was designed from first
 principles around three rules:
@@ -92,18 +94,16 @@ Actions tab ("Run workflow"). Fixes are welcome:
 
 ## Licence
 
-Keel is dual-licensed:
-
-- **GPL-3.0-only.** You may use, modify and distribute Keel under the terms of the GNU General Public
-  License version 3 ([LICENSE](LICENSE)). A product you distribute that is built with Keel must then
-  be released under the GPLv3 too, with its source.
-- **Commercial.** To ship a closed-source product built with Keel, you need a commercial licence from
-  Cardelli Plugins. See [COMMERCIAL.md](COMMERCIAL.md).
+This revision is source-available under the [Cardelli Noncommercial License 1.0](LICENSE).
+You may use, modify and share it for noncommercial purposes under those terms.
+For commercial use, including internal business use and building commercial products,
+[request a paid licence](COMMERCIAL.md) from Cardelli Plugins before starting.
+Earlier versions remain available under the terms granted for those versions.
 
 Third-party components under `third_party/` keep their own permissive licences. Their notices are in
 [NOTICES.md](NOTICES.md).
 
 ## Contributing
 
-Issues and pull requests are welcome. Because Keel is dual-licensed, contributions need the
-contributor terms in [CONTRIBUTING.md](CONTRIBUTING.md).
+Issues and pull requests are welcome. Read the [contributor terms](CONTRIBUTING.md)
+before submitting a contribution.

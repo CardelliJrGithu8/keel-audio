@@ -1,24 +1,20 @@
-# Commercial licence
+# Commercial licence for Keel
 
-Keel is available under two licences:
+The [free licence](LICENSE) covers noncommercial use only. For example, you can
+experiment with Keel as a hobby or use it in an unpaid, noncommercial class.
 
-1. **GNU General Public License version 3 only** (`LICENSE`). Free of charge. If you distribute
-   software that includes or is built with Keel, you must release that software under the
-   GPLv3 too and provide its source code.
-2. **A commercial licence from Cardelli Plugins.** It lets you build and distribute closed-source
-   products with Keel, without the GPLv3's source-sharing obligations.
+Before using Keel for business, paid work or a commercial project, obtain
+a written licence from Cardelli Plugins and pay the agreed fee. This includes
+commercial evaluation, internal tools, client work and building a commercial
+product. Publishing your source or giving the product away does not exempt
+commercial use.
 
-You need a commercial licence if you want to sell or distribute a product built with Keel
-without publishing that product's source code under the GPLv3.
+## Request a quote
 
-You do not need one to evaluate Keel, to use it privately without distributing anything, or to
-build and distribute GPLv3 software with it.
+Open an issue in this repository titled **Commercial licence enquiry**.
+Include a short, public description of the intended use. Keep confidential
+details out of the issue. Pricing and scope are agreed separately with Cardelli
+Plugins. Opening an issue does not grant a licence.
 
-## How to ask
-
-Open an issue in this repository titled **"Commercial licence enquiry"**. Give your company or name and
-a short description of the product. Cardelli Plugins will reply there and continue privately. Please
-do not post confidential details in the issue.
-
-Third-party components bundled with Keel keep their own licences in either case (see
-`NOTICES.md` where present).
+Third-party components keep their own licences. Earlier grants for earlier
+versions remain in effect under their original terms.
