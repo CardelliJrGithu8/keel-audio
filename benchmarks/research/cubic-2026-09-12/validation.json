@@ -1,0 +1,62 @@
+{
+  "platform": "Windows x64",
+  "curve_bytes": 3608,
+  "channel_bytes": 16,
+  "ctest": {
+    "msvc-Guarded": 47,
+    "msvc-Release": 47,
+    "clangcl-Guarded": 47,
+    "clangcl-Release": 47,
+    "asan-Guarded": 46
+  },
+  "dsp_harness": {
+    "msvc-Guarded": {
+      "passed": 42,
+      "skipped": 0
+    },
+    "msvc-Release": {
+      "passed": 41,
+      "skipped": 1
+    },
+    "clangcl-Guarded": {
+      "passed": 42,
+      "skipped": 0
+    },
+    "clangcl-Release": {
+      "passed": 41,
+      "skipped": 1
+    }
+  },
+  "release_skip": "Existing allocation-interposition-only AdaaClipper test requires Guarded.",
+  "odr": {
+    "msvc-Guarded": "passed",
+    "msvc-Release": "passed",
+    "clangcl-Guarded": "passed",
+    "clangcl-Release": "passed"
+  },
+  "sdk": {
+    "passed": 259,
+    "skipped": 4,
+    "failed": 0,
+    "text_files": 439,
+    "public_headers": 218,
+    "fragments": 5,
+    "licenses": 9
+  },
+  "quality_rows": 48,
+  "reduction_db": {
+    "soft": {
+      "min": 5.440438,
+      "max": 20.210324
+    },
+    "folding": {
+      "min": 5.006579,
+      "max": 23.662468
+    }
+  },
+  "negative_control": {
+    "failed_assertions": 56,
+    "log": "trapezoid-negative.log"
+  },
+  "rebuild_note": "First clang Guarded full run reused the negative-control object because Copy-Item restored the older source timestamp. Source bytes were correct. Forced rebuild and complete rerun passed. Initial build/test logs retained as build/m61-cubic-clangcl-Guarded-stale-negative-*.log."
+}

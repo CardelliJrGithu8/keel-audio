@@ -1,0 +1,32 @@
+{
+  "format": "keel-preset",
+  "formatVersion": 1,
+  "meta": {
+    "name": "Pad",
+    "author": "Keel",
+    "description": "Three detuned saws spread wide, slow envelopes, a soft low-pass.",
+    "productId": "org.keel.examples.poly-synth",
+    "tags": ["Factory", "Pad"]
+  },
+  "modules": {
+    "format": "keel-instance",
+    "formatVersion": 1,
+    "parameters": {
+      "synth.waveform": 1,
+      "synth.unison": 3,
+      "synth.detune": 18,
+      "synth.spread": 0.9,
+      "synth.cutoff": 2000,
+      "synth.resonance": 1.2,
+      "synth.filterEnv": 1,
+      "synth.attack": 0.8,
+      "synth.decay": 1.0,
+      "synth.sustain": 0.8,
+      "synth.release": 1.5,
+      "synth.gain": -12
+    },
+    "poly-synth": {
+      "version": 1
+    }
+  }
+}

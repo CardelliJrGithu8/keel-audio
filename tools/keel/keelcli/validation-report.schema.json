@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KEEL automated validation evidence, version 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "scope", "createdUtc", "status", "subject", "environment", "provenance", "requestedCycles", "steps", "unverified", "counts"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "scope": {"const": "automated-validation"},
+    "createdUtc": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["pass", "partial", "fail", "not-run"]},
+    "subject": {
+      "type": "object", "additionalProperties": false, "required": ["model", "bundleName", "identity"],
+      "properties": {"model": {"type": "string"}, "bundleName": {"type": ["string", "null"]}, "identity": {"type": ["object", "null"]}}
+    },
+    "environment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["os", "osVersion", "machine", "python", "configuration"],
+      "properties": {"os": {"type": "string"}, "osVersion": {"type": "string"}, "machine": {"type": "string"}, "python": {"type": "string"}, "configuration": {"type": "string"}}
+    },
+    "provenance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["project", "cliVersion", "sdkVersion", "sdkRevision", "artifacts"],
+      "properties": {
+        "project": {"type": "object", "additionalProperties": false, "required": ["revision", "dirty"],
+          "properties": {"revision": {"type": ["string", "null"]}, "dirty": {"type": ["boolean", "null"]}}},
+        "cliVersion": {"type": "string"}, "sdkVersion": {"type": ["string", "null"]}, "sdkRevision": {"type": ["string", "null"]},
+        "artifacts": {"type": "array", "items": {"$ref": "#/$defs/artifact"}}
+      }
+    },
+    "requestedCycles": {"type": "integer", "minimum": 1, "maximum": 10000},
+    "steps": {"type": "array", "items": {"$ref": "#/$defs/step"}},
+    "unverified": {"type": "array", "items": {"type": "string"}},
+    "counts": {"type": "object", "additionalProperties": false, "required": ["pass", "fail", "skip"],
+      "properties": {"pass": {"type": "integer", "minimum": 0}, "fail": {"type": "integer", "minimum": 0}, "skip": {"type": "integer", "minimum": 0}}}
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object", "additionalProperties": false, "required": ["path", "files"],
+      "properties": {
+        "path": {"type": "string"},
+        "files": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["path", "bytes", "sha256"],
+          "properties": {"path": {"type": "string"}, "bytes": {"type": "integer", "minimum": 0}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}}}
+      }
+    },
+    "step": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "kind", "status", "reason", "command", "exitCode", "elapsedSeconds", "log", "toolVersion", "toolArtifact"],
+      "properties": {
+        "name": {"type": "string"}, "kind": {"enum": ["discovery", "simulated-host", "format-validator"]},
+        "status": {"enum": ["pass", "fail", "skip"]}, "reason": {"type": "string"},
+        "command": {"type": "array", "items": {"type": "string"}}, "exitCode": {"type": ["integer", "null"]},
+        "elapsedSeconds": {"type": "number", "minimum": 0}, "log": {"type": ["string", "null"]},
+        "toolVersion": {"type": ["string", "null"]},
+        "toolArtifact": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/artifact"}]}
+      }
+    }
+  }
+}

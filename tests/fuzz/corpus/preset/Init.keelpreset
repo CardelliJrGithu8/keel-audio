@@ -1,0 +1,32 @@
+{
+  "format": "keel-preset",
+  "formatVersion": 1,
+  "meta": {
+    "name": "Init",
+    "author": "Keel",
+    "description": "The table defaults: a saw through the low-pass with the default envelopes.",
+    "productId": "org.keel.examples.poly-synth",
+    "tags": ["Factory", "Init"]
+  },
+  "modules": {
+    "format": "keel-instance",
+    "formatVersion": 1,
+    "parameters": {
+      "synth.waveform": 1,
+      "synth.unison": 1,
+      "synth.detune": 12,
+      "synth.spread": 0.6,
+      "synth.cutoff": 3000,
+      "synth.resonance": 0.70710678,
+      "synth.filterEnv": 2,
+      "synth.attack": 0.005,
+      "synth.decay": 0.2,
+      "synth.sustain": 0.7,
+      "synth.release": 0.3,
+      "synth.gain": -9
+    },
+    "poly-synth": {
+      "version": 1
+    }
+  }
+}

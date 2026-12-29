@@ -1,0 +1,15 @@
+{
+  "keel/dsp/include/keel/dsp/piecewise_curve.hpp": "6bb6842e4fa65452412d8f743ea2d572ca484491c2946fce9a50ca89004bccba",
+  "keel/dsp/include/keel/dsp/adaa_waveshaper.hpp": "62dbb4770fa84cafcad78a7a1903858173e896c3a05699f0ecfdf80f0401f286",
+  "keel/dsp/src/piecewise_curve.cpp": "0cd1ec3eda96a3de06bdf771204ed43c80aa5724a5563c27764e2823c5ddea7d",
+  "keel/dsp/tests/piecewise_curve_test.cpp": "5668f65bbe04fb6c174ac584e66f2a24eb85a6a5be8649f1fb196d685b52c65e",
+  "keel/dsp/tests/piecewise_quality_test.cpp": "3cbc3aebd831fec8bb5665e955a7586c553fda586e6b0212327b421eabda6b9b",
+  "keel/dsp/bench/piecewise_bench.cpp": "0441371fd112c329a0f732427fed4a4ec82bde9eb892492ec134eff7247068c1",
+  "tests/conformance/processor/processor_conformance_test.cpp": "73ea751cc80b3a4954fc002f9bb6d472048b0c28f8dc829aea44fac0bcedfc46",
+  "examples/curve_shaper/main.cpp": "7bae183aecfa9a335f48f2a44c8561fcd81dd53483acc11891dbf05d2c43e6a4",
+  "examples/curve_shaper/CMakeLists.txt": "3ef134201cc9f05767892dd6eb2cb63bd3e769bafe3b1d88303e0af7d17dab60",
+  "examples/curve_shaper/fold.txt": "7bce062fcdc070aad09100d4614c656445e5208f2e2fec24f95dc2e1db7372c6",
+  "scripts/fixtures/adaa_sdk_probe.cpp": "0523792cd6707593cf6835bbf44e1d6a08fe7a3d52502f0742f2abccb4e19c65",
+  "scripts/sdk_smoke.py": "896d84a4f522c0acd5549aa628e9d639bd05736f3be6155402651d2136cd9d75",
+  "cmake/keel_install.cmake": "d9d0b0b7b3f86db0e24f2c835ec63312cb0911deed247152bb487ecd6d5c55b5"
+}

@@ -1,0 +1,18 @@
+{
+  "keel/dsp/include/keel/dsp/cubic_curve.hpp": "28cea5f07844e90b65a5898d8773fd2e6647ce0f915a60c5a4fe06c68acc3ccb",
+  "keel/dsp/src/cubic_curve.cpp": "8a4e6b6c2c078c17f269c59d48210528c554ab0ce58f14fed2b26028ae3fc7f7",
+  "keel/dsp/include/keel/dsp/adaa_waveshaper.hpp": "d936c6b0c079e6178511693e1b1e5f61c86212a984624e4de129d6ebccd9d745",
+  "keel/dsp/include/keel/dsp/piecewise_curve.hpp": "6bb6842e4fa65452412d8f743ea2d572ca484491c2946fce9a50ca89004bccba",
+  "keel/dsp/src/piecewise_curve.cpp": "0cd1ec3eda96a3de06bdf771204ed43c80aa5724a5563c27764e2823c5ddea7d",
+  "keel/dsp/include/keel/dsp/adaa_clipper.hpp": "f29b5c2373c860f2e545eaf9bb79ab6a29ce84d996145c822bf599a7b72b76ce",
+  "keel/dsp/tests/cubic_curve_test.cpp": "3819d6c98e829c1aac25c96ca364e3e856cd28f882c92a1c8c62bfaa303f54b6",
+  "keel/dsp/tests/cubic_quality_test.cpp": "a71d71246b96c2672b22edd3ef2d77acb2cfc81c81def80d28f0750a997d5a8e",
+  "keel/dsp/bench/cubic_bench.cpp": "67fe1bf82cee9b505efa3af93a97d56183934f3dd3fb4fdac93fc5900ef95346",
+  "tests/conformance/processor/processor_conformance_test.cpp": "77cbfe7bafe65eb39d185b3f1a24e56e45e1e4bc08e2da078d347a4e3ff34072",
+  "examples/curve_shaper/main.cpp": "15df2d58249df057d076993645abaeda246aa2f2a98ad53ee21a0e73eff64a71",
+  "examples/curve_shaper/CMakeLists.txt": "3ef134201cc9f05767892dd6eb2cb63bd3e769bafe3b1d88303e0af7d17dab60",
+  "examples/curve_shaper/fold.txt": "7bce062fcdc070aad09100d4614c656445e5208f2e2fec24f95dc2e1db7372c6",
+  "scripts/fixtures/adaa_sdk_probe.cpp": "9ed4c9d1616b2b68315aa42ece499b3f43c12827d284dafdbe57b33dc569e6cf",
+  "scripts/sdk_smoke.py": "3722fae5642ba65b3e030e560a19746a4c60ccb2a18ad30981fdadb8cc45b139",
+  "cmake/keel_install.cmake": "d9d0b0b7b3f86db0e24f2c835ec63312cb0911deed247152bb487ecd6d5c55b5"
+}

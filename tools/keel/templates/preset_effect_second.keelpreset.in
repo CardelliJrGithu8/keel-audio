@@ -1,0 +1,22 @@
+{
+  "format": "keel-preset",
+  "formatVersion": 1,
+  "meta": {
+    "name": "Warm",
+    "author": "{{VENDOR}}",
+    "description": "A gentle low-pass a little below unity.",
+    "productId": "{{ID}}",
+    "tags": ["Factory", "Tone"]
+  },
+  "modules": {
+    "format": "keel-instance",
+    "formatVersion": 1,
+    "parameters": {
+      "{{SNAKE}}.gain": -3.0,
+      "{{SNAKE}}.tone": 2500.0
+    },
+    "{{STATE}}": {
+      "version": 1
+    }
+  }
+}

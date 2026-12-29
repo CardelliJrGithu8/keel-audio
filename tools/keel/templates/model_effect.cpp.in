@@ -1,0 +1,261 @@
+#include <{{SNAKE}}/{{SNAKE}}.hpp>
+
+#include "{{SNAKE}}_presets.hpp"
+
+#include <keel/audio/layout.hpp>
+#include <keel/dsp/conversions.hpp>
+#include <keel/params/mapping.hpp>
+#include <keel/params/spec.hpp>
+#include <keel/processor/block.hpp>
+#include <keel/processor/configure.hpp>
+#include <keel/processor/feeds.hpp>
+#include <keel/processor/instance.hpp>
+#include <keel/processor/spec.hpp>
+#include <keel/render/registry.hpp>
+
+#include <cmath>
+#include <span>
+#include <utility>
+
+namespace {{NAMESPACE}} {
+namespace {
+
+using namespace keel;
+
+[[nodiscard]] bool isControlTick(base::SamplePosition position) noexcept {
+    constexpr auto interval = static_cast<base::SamplePosition>({{NAME}}::kControlInterval);
+    return position % interval == 0;
+}
+
+std::unique_ptr<processor::Instance> make{{NAME}}(const base::NonRealtime& nrt, processor::HostLink& host,
+                                                   const render::ControlMap& controls) {
+    static_cast<void>(controls);
+    return processor::Instance::create<{{NAME}}>(nrt, host);
+}
+
+} // namespace
+
+{{NAME}}::{{NAME}}() { buildDefaultMatrix(); }
+
+std::span<const presets::FactoryPreset> {{NAME}}::factoryPresets() {
+    static const std::vector<presets::FactoryPreset> kTable = [] {
+        namespace table = keel::resources::{{SNAKE}}_presets;
+        std::vector<presets::FactoryPreset> out;
+        for (std::size_t i = 0; i < table::count(); ++i) {
+            const table::Entry& entry = table::at(i);
+            out.push_back(presets::factoryPreset(entry.name, entry.data, entry.size, "Factory"));
+        }
+        return out;
+    }();
+    return kTable;
+}
+
+const params::Table& {{NAME}}::table() {
+    static const params::Table kTable = [] {
+        params::Table::Builder builder;
+        builder.group("{{DISPLAY}}");
+        builder.add(params::Spec{.id = kGainId,
+                                 .name = "Gain",
+                                 .shortName = "Gain",
+                                 .unit = "dB",
+                                 .mapping = params::Mapping::linear(-60.0f, 12.0f),
+                                 .defaultPlain = 0.0f,
+                                 .smoothing = {params::Smoothing::Linear, 0.01f},
+                                 .flags = params::Automatable | params::Modulatable | params::HostModulatable});
+        builder.add(params::Spec{.id = kToneId,
+                                 .name = "Tone",
+                                 .shortName = "Tone",
+                                 .unit = "Hz",
+                                 .mapping = params::Mapping::logarithmic(20.0f, 20000.0f),
+                                 .defaultPlain = 12000.0f,
+                                 .smoothing = {params::Smoothing::Exponential, 0.02f},
+                                 .flags = params::Automatable | params::Modulatable});
+        return builder.build();
+    }();
+    return kTable;
+}
+
+const processor::Spec& {{NAME}}::spec() {
+    static constexpr audio::ChannelLayout kLayouts[] = {audio::ChannelLayout::stereo(), audio::ChannelLayout::mono()};
+    static constexpr processor::BusSpec kBuses[] = {
+        processor::BusSpec{"in", processor::BusDirection::Input, processor::BusKind::Main,
+                           std::span<const audio::ChannelLayout>(kLayouts), false, processor::BusSpec::kNoPair},
+        processor::BusSpec{"out", processor::BusDirection::Output, processor::BusKind::Main,
+                           std::span<const audio::ChannelLayout>(kLayouts), false, 0}, // follows the input's layout
+    };
+    static constexpr processor::ControllerPage kControllerPages[] = {
+        {1, "Main", "", {kGainId, kToneId}},
+    };
+    static const processor::Spec kSpec = [] {
+        processor::Spec spec;
+        spec.id = "{{ID}}";
+        spec.name = "{{DISPLAY}}";
+        spec.vendor = "{{VENDOR}}";
+        spec.version = processor::Version{0, 1, 0};
+        spec.categories = processor::CategoryAudioEffect;
+        spec.buses = std::span<const processor::BusSpec>(kBuses);
+        spec.parameters = &table();
+        spec.stateSchema = state::Schema{"{{STATE}}", 1};
+        // A new product has nothing saved yet, so its first engine version takes the exact ramp law
+        // (ADR-0054, amended 2026-11-12): no project made on an older law exists to keep its sound.
+        spec.engine.exactRampsFrom = 1;
+        spec.controlInterval = kControlInterval;
+        spec.controllerPages = kControllerPages;
+        return spec;
+    }();
+    return kSpec;
+}
+
+// A source added in a later version goes at the end of this list, never in between: a saved connection
+// names its source by index, and a patch saved before the source existed gets it back from here when it
+// loads (mod::Matrix::load).
+std::vector<mod::SourceSpec> {{NAME}}::defaultSources() {
+    return {mod::SourceSpec::lfo("LFO", mod::LfoShape::Sine, 0.5f)}; // kLfo
+}
+
+void {{NAME}}::buildDefaultMatrix() {
+    matrix_.clear();
+    for (mod::SourceSpec& source : defaultSources()) {
+        static_cast<void>(matrix_.addSource(std::move(source)));
+    }
+    const std::uint32_t tone = table().indexOf(kToneId).value_or(1);
+    static_cast<void>(matrix_.addConnection(
+        mod::Connection{kLfo, tone, 0.15f, mod::Polarity::Bipolar, mod::Curve::Linear, 0.0f, true}));
+}
+
+base::Status {{NAME}}::configure(const processor::Configure& configure) {
+    sampleRate_ = configure.sampleRate;
+    gainIndex_ = table().indexOf(kGainId).value_or(0);
+    toneIndex_ = table().indexOf(kToneId).value_or(1);
+    gainDb_.assign(configure.maxFrames, 0.0f);
+    setTone(table().at(toneIndex_).defaultPlain); // until the first control tick delivers the live value
+    mod::RuntimeConfig runtimeConfig;
+    runtimeConfig.sampleRate = sampleRate_;
+    runtimeConfig.controlInterval = kControlInterval;
+    runtimeConfig.maxVoices = 1; // global sources only
+    runtimeConfig.paramCount = table().size();
+    runtime_ = std::make_unique<mod::Runtime>(nrt_, runtimeConfig);
+    KEEL_TRY(commitMatrix());
+    reset();
+    return base::Status::success();
+}
+
+base::Status {{NAME}}::commitMatrix() {
+    if (runtime_ == nullptr) {
+        return base::Status::success(); // published by configure()
+    }
+    base::Result<std::unique_ptr<mod::Plan>> plan = matrix_.compile(nrt_, table(), mod::PlanConfig{sampleRate_, kControlInterval});
+    if (!plan.ok()) {
+        return plan.status();
+    }
+    static_cast<void>(runtime_->publish(std::move(plan.value())));
+    static_cast<void>(runtime_->reclaim());
+    return base::Status::success();
+}
+
+void {{NAME}}::reset() noexcept {
+    for (dsp::Svf& filter : filters_) {
+        filter.reset();
+    }
+}
+
+void {{NAME}}::setTone(float hz) noexcept {
+    for (dsp::Svf& filter : filters_) {
+        filter.set(hz, 0.70710678f, sampleRate_);
+    }
+}
+
+void {{NAME}}::prepareBlock(processor::Block&) noexcept {
+    if (runtime_ != nullptr) {
+        runtime_->beginBlock(); // adopts a newly published plan at a block boundary
+    }
+}
+
+void {{NAME}}::modulate(const params::Tick& tick, params::ModulationInput& input) noexcept {
+    if (runtime_ != nullptr) {
+        runtime_->tick(tick, input, {}); // the LFO's contribution reaches the tone lane through the pipeline
+    }
+}
+
+processor::ProcessStatus {{NAME}}::process(processor::Block& block) noexcept {
+    if (block.inputs.empty() || block.outputs.empty() || block.frames > gainDb_.size()) {
+        return processor::ProcessStatus::Error;
+    }
+    const audio::View<const float> in = block.inputs[0].audio;
+    audio::View<float> out = block.outputs[0].audio;
+    std::uint32_t channels = out.numChannels() < in.numChannels() ? out.numChannels() : in.numChannels();
+    channels = channels < kMaxChannels ? channels : kMaxChannels;
+
+    const params::Lane tone = block.lane(toneIndex_);
+    block.lane(gainIndex_).render(std::span<float>(gainDb_.data(), block.frames));
+    block.forEachSegment([&](const processor::Segment& segment) noexcept {
+        // Control-rate values are read on the absolute control grid only (RS-12b): a segment also
+        // starts at block boundaries and event frames, which depend on the host's block plan.
+        if (isControlTick(block.position + static_cast<base::SamplePosition>(segment.start))) {
+            setTone(tone.at(segment.start));
+        }
+        for (std::uint32_t c = 0; c < channels; ++c) {
+            const float* src = in.data(c);
+            float* dst = out.data(c);
+            for (Frames f = segment.start; f < segment.end(); ++f) {
+                dst[f] = filters_[c].tick(src[f]).lp * dsp::dbToGain(gainDb_[f]);
+            }
+        }
+    });
+    for (std::uint32_t c = channels; c < out.numChannels(); ++c) { // outputs without an input: silence
+        float* dst = out.data(c);
+        for (Frames f = 0; f < block.frames; ++f) {
+            dst[f] = 0.0f;
+        }
+    }
+
+    if (block.feeds != nullptr && block.frames > 0) {
+        processor::MeterSample sample;
+        sample.channels = channels < processor::MeterSample::kMaxChannels ? channels : processor::MeterSample::kMaxChannels;
+        for (std::uint32_t c = 0; c < sample.channels; ++c) {
+            const float* dst = out.data(c);
+            float peak = 0.0f;
+            float sumSquares = 0.0f;
+            for (Frames f = 0; f < block.frames; ++f) {
+                const float a = dst[f] < 0.0f ? -dst[f] : dst[f];
+                peak = a > peak ? a : peak;
+                sumSquares += dst[f] * dst[f];
+            }
+            sample.peak[c] = peak;
+            sample.rms[c] = std::sqrt(sumSquares / static_cast<float>(block.frames));
+        }
+        sample.position = block.position;
+        block.feeds->meters.publish(sample);
+    }
+    if (runtime_ != nullptr) {
+        runtime_->endBlock();
+    }
+    return processor::ProcessStatus::Continue;
+}
+
+// The table goes with it: a connection is persisted by the destination parameter's id, so inserting a
+// parameter in a later version of this product does not re-point every routing a user has saved
+// (docs/MODULATION.md §2).
+void {{NAME}}::save(state::Tree& tree, processor::StateContext) const { matrix_.save(tree.child("matrix"), &table()); }
+
+base::Status {{NAME}}::load(const state::Tree& tree, processor::StateContext) {
+    if (const state::Tree* stored = tree.findChild("matrix")) {
+        KEEL_TRY(matrix_.load(*stored, &table(), defaultSources()));
+    } else {
+        buildDefaultMatrix(); // a preset without a matrix (a hand-written one) plays the default
+    }
+    return commitMatrix();
+}
+
+void register{{NAME}}() {
+    static bool registered = false;
+    if (registered) {
+        return;
+    }
+    registered = true;
+    render::registerModel("{{MODEL}}",
+                          "{{DISPLAY}}: low-pass and gain with an LFO on the tone (parameters: {{SNAKE}}.gain, {{SNAKE}}.tone)",
+                          &make{{NAME}});
+}
+
+} // namespace {{NAMESPACE}}

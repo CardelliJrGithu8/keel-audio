@@ -1,0 +1,7 @@
+keel-install-record 1
+product com.example.seed
+name Seed
+vendor Example
+version 1.0.0
+root product C:\Program Files\Example\Seed
+directory C:\Program Files\Example\Seed

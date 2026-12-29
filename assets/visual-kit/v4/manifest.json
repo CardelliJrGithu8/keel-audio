@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kit": "material-kit-04",
+  "namespace": "materialKit04",
+  "date": "2026-11-06",
+  "source_pixels_unchanged": true,
+  "crop_measurement": "Square around alpha >=8 bounding box plus 8px per side; any lower-alpha speckles outside are excluded by metadata only. No pixel edits.",
+  "assets": [
+    {
+      "id": "jade",
+      "file": "knob-jade-v4.png",
+      "role": "knob",
+      "title": "Jade ceramic / champagne",
+      "transparent": true,
+      "sha256": "b9c6ebcfe14d978389302fd1aa9d52d90489c3ba9e8b62603fec0b30a2322778",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        87,
+        87,
+        1077,
+        1077
+      ],
+      "crop_normalized": [
+        0.06937799043062201,
+        0.06937799043062201,
+        0.8588516746411483,
+        0.8588516746411483
+      ],
+      "runtime_side": 256
+    },
+    {
+      "id": "ruby",
+      "file": "knob-ruby-v4.png",
+      "role": "knob",
+      "title": "Ruby lacquer / black nickel",
+      "transparent": true,
+      "sha256": "cf91a0025355d6cb0135bccb90e638a7578db5577186d69d7d59b666a353b93a",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        47,
+        59,
+        1147,
+        1147
+      ],
+      "crop_normalized": [
+        0.037480063795853266,
+        0.04704944178628389,
+        0.9146730462519936,
+        0.9146730462519936
+      ],
+      "runtime_side": 256
+    },
+    {
+      "id": "nocturne",
+      "file": "panel-nocturne-v4.png",
+      "role": "panel",
+      "title": "Nocturne sculpted metal",
+      "transparent": false,
+      "sha256": "96009ca770b4b67438d68781edd724b6931b687e02d4234c61a49c06c8ce2335",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "crop_normalized": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "runtime_side": 256
+    },
+    {
+      "id": "chalk",
+      "file": "panel-chalk-v4.png",
+      "role": "panel",
+      "title": "Chalk mineral / warm white",
+      "transparent": false,
+      "sha256": "74fe979cfc5d3aa3013d25a53b720b770df9831d5bea3a03a7ffdedcd57e37a7",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "crop_normalized": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "runtime_side": 256
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+# The Keel SDK's CMake package (docs/SDK.md).
+#
+#   find_package(Keel 0.1 CONFIG REQUIRED [COMPONENTS ui clap vst3 standalone])
+#   keel_configure_project()
+#
+# Defines the keel:: targets and the product helpers - keel_add_clap_plugin, keel_add_vst3_plugin,
+# keel_add_standalone_app, keel_add_test, keel_add_bench, keel_embed_resources,
+# keel_add_simd_kernels, keel_register_render_model, keel_add_render_tool, keel_target_defaults and keel_configure_project -
+# and changes no project-wide setting by itself. Call it at the top level of the project: the
+# toolchain facts the helpers read are set in the scope that finds the package.
+
+@PACKAGE_INIT@
+
+if(CMAKE_VERSION VERSION_LESS 3.28)
+  message(FATAL_ERROR "Keel: CMake 3.28 or newer is required (this is ${CMAKE_VERSION})")
+endif()
+if(NOT CMAKE_CXX_COMPILER_ID)
+  message(FATAL_ERROR "Keel: enable C++ before finding Keel (project(<name> LANGUAGES CXX))")
+endif()
+
+# ---- what this SDK was built with, and what a product therefore has to match --------------------
+# The libraries are static and compiled, so the compiler, the runtime library and the SIMD baseline
+# are part of the package rather than preferences of the product.
+set(_keel_sdk_compiler_id "@CMAKE_CXX_COMPILER_ID@")
+set(_keel_sdk_compiler_version "@CMAKE_CXX_COMPILER_VERSION@")
+set(_keel_sdk_x86_baseline "@KEEL_X86_BASELINE@")
+set(_keel_sdk_msvc_runtime "@KEEL_SDK_MSVC_RUNTIME@")
+set(KEEL_BUILD_UI @KEEL_BUILD_UI@)
+
+if(NOT CMAKE_CXX_COMPILER_ID STREQUAL _keel_sdk_compiler_id)
+  # A warning here scrolled past unread on 2026-09-18 and was followed by twenty compile errors that
+  # named nothing about their cause (scripts/sdk_upgrade.py): the refusal is the diagnostic.
+  if(KEEL_ALLOW_COMPILER_MISMATCH)
+    message(WARNING "Keel: this SDK was built with ${_keel_sdk_compiler_id} ${_keel_sdk_compiler_version}, "
+      "and this project uses ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}; that combination is untested, "
+      "and KEEL_ALLOW_COMPILER_MISMATCH lets it proceed (docs/SDK.md)")
+  else()
+    message(FATAL_ERROR "Keel: this SDK was built with ${_keel_sdk_compiler_id} ${_keel_sdk_compiler_version}, "
+      "and this project uses ${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}. The libraries are static and "
+      "that combination is untested: build the project with ${_keel_sdk_compiler_id}, or set "
+      "KEEL_ALLOW_COMPILER_MISMATCH=ON to try it anyway (docs/SDK.md)")
+  endif()
+elseif(MSVC AND NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  # An MSVC link has to use a toolset at least as new as the newest that compiled any object in it.
+  string(REGEX MATCH "^[0-9]+\\.[0-9]+" _keel_sdk_toolset "${_keel_sdk_compiler_version}")
+  string(REGEX MATCH "^[0-9]+\\.[0-9]+" _keel_project_toolset "${CMAKE_CXX_COMPILER_VERSION}")
+  if(_keel_project_toolset VERSION_LESS _keel_sdk_toolset)
+    message(FATAL_ERROR "Keel: this SDK was built with MSVC ${_keel_sdk_compiler_version}; MSVC ${CMAKE_CXX_COMPILER_VERSION} is older, "
+      "and an MSVC toolset cannot link objects that a newer one compiled (docs/SDK.md)")
+  endif()
+endif()
+
+if(DEFINED CACHE{KEEL_X86_BASELINE} AND NOT "$CACHE{KEEL_X86_BASELINE}" STREQUAL "${_keel_sdk_x86_baseline}")
+  message(FATAL_ERROR "Keel: KEEL_X86_BASELINE is $CACHE{KEEL_X86_BASELINE}, but this SDK was built for ${_keel_sdk_x86_baseline}; "
+    "the SIMD lane width is compiled into the headers, so the two cannot mix (docs/SDK.md)")
+endif()
+set(KEEL_X86_BASELINE "${_keel_sdk_x86_baseline}" CACHE STRING "x86-64 baseline of the installed Keel SDK" FORCE)
+
+# ---- where the helpers find what they compile into a product --------------------------------------
+set(_keel_sdk_share "@PACKAGE_KEEL_SDK_DATADIR@")
+set_property(GLOBAL PROPERTY KEEL_SDK_INSTALLED TRUE)
+set_property(GLOBAL PROPERTY KEEL_SDK_MSVC_RUNTIME_LIBRARY "${_keel_sdk_msvc_runtime}")
+set_property(GLOBAL PROPERTY KEEL_SDK_GUARD_SOURCE "${_keel_sdk_share}/src/guard_new.cpp")
+set_property(GLOBAL PROPERTY KEEL_SDK_TEST_MAIN "${_keel_sdk_share}/src/test_main.cpp")
+set_property(GLOBAL PROPERTY KEEL_SDK_BENCH_MAIN "${_keel_sdk_share}/src/bench_main.cpp")
+set_property(GLOBAL PROPERTY KEEL_SDK_CLAP_ENTRY_TEMPLATE "${CMAKE_CURRENT_LIST_DIR}/templates/clap_entry.cpp.in")
+set_property(GLOBAL PROPERTY KEEL_SDK_VST3_ENTRY_TEMPLATE "${CMAKE_CURRENT_LIST_DIR}/templates/vst3_entry.cpp.in")
+set_property(GLOBAL PROPERTY KEEL_SDK_VST3_INFO_SOURCE "${_keel_sdk_share}/tools/vst3/module_info.cpp")
+set_property(GLOBAL PROPERTY KEEL_SDK_EXPORTS_CHECK "${_keel_sdk_share}/tools/exports/check_exports.py")
+set_property(GLOBAL PROPERTY KEEL_SDK_APP_MAIN_TEMPLATE "${CMAKE_CURRENT_LIST_DIR}/templates/app_main.cpp.in")
+set_property(GLOBAL PROPERTY KEEL_SDK_CLI "${_keel_sdk_share}/tools/keel/keel.py")
+set_property(GLOBAL PROPERTY KEEL_SDK_RENDER_SOURCE_DIR "${_keel_sdk_share}/tools/render")
+set_property(GLOBAL PROPERTY KEEL_SDK_INSTALLER_SOURCE_DIR "${_keel_sdk_share}/tools/installer")
+set_property(GLOBAL PROPERTY KEEL_SDK_CLI_DEPENDS
+  "${_keel_sdk_share}/tools/keel/keelcli/cmd_embed.py;${_keel_sdk_share}/tools/keel/keelcli/common.py")
+
+include("${CMAKE_CURRENT_LIST_DIR}/keel_options.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/keel_targets.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/keel_simd.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/keel_resources.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/keel_render_models.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/keel_installer.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/keel_clap_plugin.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/keel_vst3_plugin.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/keel_app.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/KeelTargets.cmake")
+
+# ---- the configurations this prefix holds ---------------------------------------------------------
+# Read from the exported targets rather than recorded at configure time: a prefix holds whichever
+# configurations were installed into it, and only those can be linked.
+get_target_property(_keel_imported_configurations keel::base IMPORTED_CONFIGURATIONS)
+set(_keel_configurations "")
+foreach(_keel_imported IN LISTS _keel_imported_configurations)
+  foreach(_keel_known Debug Guarded RelWithDebInfo Release MinSizeRel)
+    string(TOUPPER "${_keel_known}" _keel_known_upper)
+    if(_keel_imported STREQUAL _keel_known_upper)
+      list(APPEND _keel_configurations "${_keel_known}")
+    endif()
+  endforeach()
+endforeach()
+if(NOT _keel_configurations)
+  message(FATAL_ERROR "Keel: this prefix holds no configuration of the SDK (install one with cmake --install <build> --config Release)")
+endif()
+set_property(GLOBAL PROPERTY KEEL_SDK_CONFIGURATIONS "${_keel_configurations}")
+
+# ---- components -------------------------------------------------------------------------------------
+set(Keel_core_FOUND TRUE)
+set(Keel_ui_FOUND ${KEEL_BUILD_UI})
+foreach(_keel_component_target clap:formats_clap vst3:formats_vst3 standalone:app)
+  string(REPLACE ":" ";" _keel_pair "${_keel_component_target}")
+  list(GET _keel_pair 0 _keel_component)
+  list(GET _keel_pair 1 _keel_target)
+  if(TARGET keel::${_keel_target})
+    set(Keel_${_keel_component}_FOUND TRUE)
+  else()
+    set(Keel_${_keel_component}_FOUND FALSE)
+  endif()
+endforeach()
+check_required_components(Keel)

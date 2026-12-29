@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "kit": "material-kit-02",
+  "date": "2026-10-14",
+  "assets": [
+    {
+      "id": "copper",
+      "file": "knob-copper-v2.png",
+      "role": "knob",
+      "title": "Copper / charcoal",
+      "transparent": true,
+      "sha256": "0f4b25ca049c7fae2c64fdf7c840dad9019d3530eb17702536966643f3bc42a9",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        112,
+        110,
+        1032,
+        1032
+      ],
+      "crop_normalized": [
+        0.08931419457735247,
+        0.08771929824561403,
+        0.8229665071770335,
+        0.8229665071770335
+      ],
+      "runtime_side": 256
+    },
+    {
+      "id": "amethyst",
+      "file": "knob-amethyst-v2.png",
+      "role": "knob",
+      "title": "Frosted amethyst",
+      "transparent": true,
+      "sha256": "9cac2045f31da83ff77d37600e98f336980242a500a23f7eb0ef9930302048f5",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        112,
+        110,
+        1032,
+        1032
+      ],
+      "crop_normalized": [
+        0.08931419457735247,
+        0.08771929824561403,
+        0.8229665071770335,
+        0.8229665071770335
+      ],
+      "runtime_side": 256
+    },
+    {
+      "id": "cobalt",
+      "file": "knob-cobalt-v2.png",
+      "role": "knob",
+      "title": "Satin cobalt",
+      "transparent": true,
+      "sha256": "fa4cd7a0d04917a606c9eafba5ee0ddbd75ae2c64d2d4968a88f1418eeafa532",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        120,
+        119,
+        1018,
+        1018
+      ],
+      "crop_normalized": [
+        0.09569377990430622,
+        0.094896331738437,
+        0.8118022328548644,
+        0.8118022328548644
+      ],
+      "runtime_side": 256
+    },
+    {
+      "id": "midnight",
+      "file": "panel-midnight-v2.png",
+      "role": "panel",
+      "title": "Midnight brushed panel",
+      "transparent": false,
+      "sha256": "f490743ef75480d04d34c8a3612d6b04366bb02bbedf18ab6efe4cbe51915063",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "crop_normalized": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "runtime_side": 256
+    },
+    {
+      "id": "ivory",
+      "file": "panel-ivory-v2.png",
+      "role": "panel",
+      "title": "Ivory fiber panel",
+      "transparent": false,
+      "sha256": "cf0da3181c91faee6f635d5cf9d18f423d1ec64dc36ab2e76a2e712fa943b62a",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "crop_normalized": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "runtime_side": 256
+    },
+    {
+      "id": "thumb",
+      "file": "thumb-thumb-v2.png",
+      "role": "thumb",
+      "title": "Graphite / chrome thumb",
+      "transparent": true,
+      "sha256": "8b34690b39e00c4ac8445382e3b4a859507fbdc69cd678df38323d285ed5e790",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "crop_pixels": [
+        75,
+        397,
+        1108,
+        462
+      ],
+      "crop_normalized": [
+        0.05980861244019139,
+        0.31658692185007975,
+        0.8835725677830941,
+        0.3684210526315789
+      ],
+      "runtime_side": 256
+    }
+  ]
+}

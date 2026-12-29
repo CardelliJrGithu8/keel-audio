@@ -1,0 +1,14 @@
+{
+  "keel_bench": 1,
+  "timestamp": 1789165456,
+  "compiler": "msvc",
+  "configuration": "Release",
+  "cpu": { "vendor": "GenuineIntel", "logical_cores": 32, "avx2": true, "fma": true, "avx512f": false, "neon": false },
+  "pinned_mask": "0xffff",
+  "results": [
+    { "name": "dsp_adaa_hard_double_512", "calls": 160000, "samples": 20000, "batch": 8, "min_ns": 975.00, "median_ns": 1300.00, "p90_ns": 1687.50, "p99_ns": 2212.50, "max_ns": 225450.00, "mean_ns": 1388.35, "cycles": 3359.1, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 2.5391, "ns_per_item": 0.0000, "budget_percent": 0.01219, "allocations": null },
+    { "name": "dsp_adaa_hard_float_512", "calls": 182848, "samples": 11428, "batch": 16, "min_ns": 931.25, "median_ns": 1300.00, "p90_ns": 1643.75, "p99_ns": 2387.50, "max_ns": 22587.50, "mean_ns": 1367.33, "cycles": 3308.0, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 2.5391, "ns_per_item": 0.0000, "budget_percent": 0.01219, "allocations": null },
+    { "name": "dsp_adaa_soft_cubic_double_512", "calls": 189792, "samples": 11862, "batch": 16, "min_ns": 981.25, "median_ns": 1262.50, "p90_ns": 1618.75, "p99_ns": 2131.25, "max_ns": 17818.75, "mean_ns": 1317.29, "cycles": 3187.1, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 2.4658, "ns_per_item": 0.0000, "budget_percent": 0.01184, "allocations": null },
+    { "name": "dsp_adaa_soft_cubic_float_512", "calls": 182960, "samples": 11435, "batch": 16, "min_ns": 968.75, "median_ns": 1312.50, "p90_ns": 1612.50, "p99_ns": 2175.00, "max_ns": 26475.00, "mean_ns": 1366.45, "cycles": 3305.9, "frames": 512, "sample_rate": 48000.0, "items": 0, "ns_per_frame": 2.5635, "ns_per_item": 0.0000, "budget_percent": 0.01230, "allocations": null }
+  ]
+}

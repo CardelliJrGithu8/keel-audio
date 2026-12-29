@@ -1,0 +1,84 @@
+[
+  {
+    "file": "knob-titanium-v3.png",
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_all_bbox": [
+      0,
+      0,
+      1210,
+      1214
+    ],
+    "alpha_at_least_8_bbox": [
+      119,
+      111,
+      1135,
+      1127
+    ],
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "knob-walnut-v3.png",
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_all_bbox": [
+      0,
+      33,
+      1216,
+      1250
+    ],
+    "alpha_at_least_8_bbox": [
+      85,
+      78,
+      1169,
+      1175
+    ],
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "knob-amber-v3.png",
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "alpha_all_bbox": [
+      0,
+      23,
+      1223,
+      1232
+    ],
+    "alpha_at_least_8_bbox": [
+      87,
+      83,
+      1168,
+      1168
+    ],
+    "corners": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "panel-aurora-v3.png",
+    "mode": "RGB"
+  }
+]

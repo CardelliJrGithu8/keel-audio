@@ -1,0 +1,38 @@
+{
+  "trusted_base": "main",
+  "env_wrapper": "scripts\\win-env.cmd",
+  "legs": [["win-msvc", "Guarded"], ["win-msvc", "Release"], ["win-clangcl", "Guarded"], ["win-clangcl", "Release"]],
+  "development_leg": ["win-clangcl", "Guarded"],
+  "subsystem_legs": [["win-clangcl", "Guarded"], ["win-msvc", "Guarded"]],
+  "static": {
+    "always": ["keel_check_layering", "keel_check_docs"],
+    "doc": ["keel_check_docs"]
+  },
+  "watch": {
+    "keel_verify_tests": ["tools/verify/"]
+  },
+  "proxies": {
+    "keel_cli_tests": ["keel_render_validate_plays_an_instrument", "keel_installer_tests", "keel_vst3_editor_views"]
+  },
+  "extras": {
+    "sanitizer": {
+      "leg": ["win-clangcl-asan", "Guarded"],
+      "path": ["C:\\Program Files\\LLVM\\lib\\clang\\22\\lib\\windows"]
+    },
+    "native": {
+      "command": "{root}\\win-clangcl\\Guarded\\keel_ui_platform_tests.exe"
+    },
+    "validators": {
+      "command": "python scripts\\validate_vst3.py \"{root}\\win-msvc\\plugins\\Release\\Keel Reference Chain.vst3\" && python scripts\\validate_vst3.py \"{root}\\win-msvc\\plugins\\Release\\Keel Poly Synth.vst3\" && python scripts\\validate_clap.py \"{root}\\win-msvc\\plugins\\Release\\Keel Reference Chain.clap\" && python scripts\\validate_clap.py \"{root}\\win-msvc\\plugins\\Release\\Keel Poly Synth.clap\""
+    },
+    "sdk": {
+      "command": "python scripts\\sdk_smoke.py --sdk-build-dir {root}\\win-msvc-sdk --staging \"{root}\\sdk staging\" --examples --require-validators"
+    },
+    "fuzz-build": {
+      "command": "ninja -C {root}\\win-clangcl-fuzz -f build-Guarded.ninja keel_fuzzers"
+    },
+    "odr": {
+      "command": "python scripts\\odr_audit.py --build-dir {root}\\win-msvc --config Guarded"
+    }
+  }
+}

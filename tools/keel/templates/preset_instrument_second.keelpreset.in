@@ -1,0 +1,24 @@
+{
+  "format": "keel-preset",
+  "formatVersion": 1,
+  "meta": {
+    "name": "Pad",
+    "author": "{{VENDOR}}",
+    "description": "Triangles with a slow attack and a long release.",
+    "productId": "{{ID}}",
+    "tags": ["Factory", "Pad"]
+  },
+  "modules": {
+    "format": "keel-instance",
+    "formatVersion": 1,
+    "parameters": {
+      "{{SNAKE}}.waveform": 3,
+      "{{SNAKE}}.attack": 400.0,
+      "{{SNAKE}}.release": 1200.0,
+      "{{SNAKE}}.level": -15.0
+    },
+    "{{STATE}}": {
+      "version": 1
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{{#IN_TREE}}
+# {{DISPLAY}}: a Keel product scaffolded by `keel new` (docs/TOOLING.md). The root build adds this
+# directory automatically. The targets follow the examples: a static library with the model, its
+# test and benchmark, the .clap and .vst3 bundles and the standalone app.
+{{/IN_TREE}}
+{{#EXTERNAL}}
+# {{DISPLAY}}: a Keel product scaffolded by `keel new --external` (docs/SDK.md), built against an
+# installed Keel SDK rather than inside Keel's source tree. Configure with the SDK's prefix on
+# CMAKE_PREFIX_PATH (or Keel_DIR set to <prefix>/lib/cmake/Keel):
+#   cmake -S . -B build -G "Ninja Multi-Config" -DCMAKE_PREFIX_PATH=<Keel SDK prefix>
+#   cmake --build build --config Release
+#   ctest --test-dir build -C Release
+# The targets are the ones a product inside the tree has: a static library with the model, its test
+# and benchmark, the .clap and .vst3 bundles and the standalone app.
+cmake_minimum_required(VERSION 3.28)
+project({{SNAKE}} VERSION 0.1.0 LANGUAGES CXX)
+
+find_package(Keel {{KEEL_VERSION}} CONFIG REQUIRED)
+keel_configure_project()
+
+option(KEEL_BUILD_TESTS "Build the tests of {{DISPLAY}}" ON)
+option(KEEL_BUILD_TOOLS "Build the offline host for {{DISPLAY}}" ON)
+if(KEEL_BUILD_TESTS)
+  enable_testing()
+endif()
+{{/EXTERNAL}}
+
+add_library(keel_product_{{SNAKE}} STATIC
+  src/{{SNAKE}}.cpp
+  include/{{SNAKE}}/{{SNAKE}}.hpp)
+add_library(keel::product_{{SNAKE}} ALIAS keel_product_{{SNAKE}})
+target_include_directories(keel_product_{{SNAKE}} PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+target_link_libraries(keel_product_{{SNAKE}}
+  PUBLIC keel::processor keel::params keel::mod keel::presets keel::dsp keel::events keel::state keel::audio keel::base
+  PRIVATE keel::render)
+keel_target_defaults(keel_product_{{SNAKE}})
+# The factory presets (presets/*.keelpreset) as a `keel embed` table: {{NAME}}::factoryPresets() (docs/PRESETS.md).
+keel_embed_resources(keel_product_{{SNAKE}} NAME {{SNAKE}}_presets
+  FILES presets/Init.keelpreset presets/{{SECOND_PRESET}}.keelpreset)
+
+# keel-render (and so keel validate, profile, trace and params) learns the model from this.
+keel_register_render_model(keel::product_{{SNAKE}}
+  HEADER {{SNAKE}}/{{SNAKE}}.hpp
+  FUNCTION {{NAMESPACE}}::register{{NAME}})
+
+if(KEEL_BUILD_TESTS)
+  keel_add_test(keel_{{SNAKE}}_tests
+    SOURCES tests/{{SNAKE}}_test.cpp
+    DEPENDS keel::product_{{SNAKE}} keel::render keel::processor keel::dsp keel::events keel::rt)
+endif()
+
+if(TARGET keel::bench)
+  keel_add_bench(keel_{{SNAKE}}_bench
+    SOURCES bench/{{SNAKE}}_bench.cpp
+    DEPENDS keel::product_{{SNAKE}} keel::processor keel::events keel::rt)
+endif()
+
+{{#EDITOR}}
+# The editor (UI builds only): product UI code on the widget and binding modules. The bundle and
+# app targets take its EDITOR arguments through these variables, empty without the UI.
+set({{SNAKE_UPPER}}_EDITOR_ARGS "")
+set({{SNAKE_UPPER}}_EDITOR_LIBS "")
+if(KEEL_BUILD_UI)
+  add_library(keel_product_{{SNAKE}}_editor STATIC
+    src/{{SNAKE}}_editor.cpp
+    include/{{SNAKE}}/{{SNAKE}}_editor.hpp)
+  add_library(keel::product_{{SNAKE}}_editor ALIAS keel_product_{{SNAKE}}_editor)
+  target_link_libraries(keel_product_{{SNAKE}}_editor
+    PUBLIC keel::product_{{SNAKE}} keel::presets keel::ui_bind keel::ui_widgets keel::ui_core keel::ui_text keel::ui_paint
+           keel::processor keel::params keel::base)
+  keel_target_defaults(keel_product_{{SNAKE}}_editor)
+  set({{SNAKE_UPPER}}_EDITOR_ARGS EDITOR {{NAMESPACE}}::{{NAME}}Editor EDITOR_HEADER {{SNAKE}}/{{SNAKE}}_editor.hpp)
+  set({{SNAKE_UPPER}}_EDITOR_LIBS keel::product_{{SNAKE}}_editor)
+  if(KEEL_BUILD_TESTS)
+    keel_add_test(keel_{{SNAKE}}_editor_tests
+      SOURCES tests/{{SNAKE}}_editor_test.cpp
+      DEPENDS keel::product_{{SNAKE}}_editor keel::processor keel::rt)
+  endif()
+endif()
+
+{{/EDITOR}}
+keel_add_clap_plugin(keel_{{SNAKE}}_clap
+  MODEL {{NAMESPACE}}::{{NAME}}
+  HEADER {{SNAKE}}/{{SNAKE}}.hpp
+{{EDITOR_ARGS}}  OUTPUT_NAME "{{DISPLAY}}"
+  DEPENDS keel::product_{{SNAKE}}{{EDITOR_LIBS}})
+
+keel_add_vst3_plugin(keel_{{SNAKE}}_vst3
+  MODEL {{NAMESPACE}}::{{NAME}}
+  HEADER {{SNAKE}}/{{SNAKE}}.hpp
+{{EDITOR_ARGS}}  OUTPUT_NAME "{{DISPLAY}}"
+  DEPENDS keel::product_{{SNAKE}}{{EDITOR_LIBS}})
+
+keel_add_standalone_app(keel_{{SNAKE}}_app
+  MODEL {{NAMESPACE}}::{{NAME}}
+  HEADER {{SNAKE}}/{{SNAKE}}.hpp
+{{EDITOR_ARGS}}  OUTPUT_NAME "{{KEBAB}}"
+  DEPENDS keel::product_{{SNAKE}}{{EDITOR_LIBS}})
+{{#EXTERNAL}}
+
+# Create the offline host after every model registration (including any subdirectories).
+if(KEEL_BUILD_TOOLS)
+  keel_add_render_tool(keel_render_tool)
+  # The Windows installer's programs, which `keel package --installer` runs (docs/INSTALLER.md).
+  keel_add_installer_tools()
+endif()
+{{/EXTERNAL}}

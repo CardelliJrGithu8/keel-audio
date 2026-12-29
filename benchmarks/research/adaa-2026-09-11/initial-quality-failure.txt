@@ -1,0 +1,18 @@
+[ run  ] dsp_adaa_clipper_alias_reduction_table
+ADAA quality: 48000 Hz, 32768 coherent samples, alias power relative to own fundamental
+curve,frequency_hz,drive,memoryless_alias_db,adaa_alias_db,reduction_db
+hard,1000.488281,2.0,-47.133362,-54.247311,7.113949
+hard,1000.488281,4.0,-41.116168,-49.249207,8.133039
+hard,4000.488281,2.0,-30.054055,-38.311528,8.257473
+hard,4000.488281,4.0,-20.640924,-27.559193,6.918269
+hard,7999.511719,2.0,-25.176160,-42.552625,17.376464
+hard,7999.511719,4.0,-14.947788,-31.355649,16.407861
+soft_cubic,1000.488281,2.0,-62.513030,-68.402036,5.889006
+    keel\dsp\tests\adaa_quality_test.cpp(59): check failed: reduction >= 6.0
+    keel\dsp\tests\adaa_quality_test.cpp(59): check failed: reduction >= 6.0
+soft_cubic,1000.488281,4.0,-47.935935,-53.376374,5.440438
+soft_cubic,4000.488281,2.0,-30.562342,-37.769675,7.207332
+soft_cubic,4000.488281,4.0,-17.700386,-24.969618,7.269232
+soft_cubic,7999.511719,2.0,-19.634291,-39.844616,20.210324
+soft_cubic,7999.511719,4.0,-13.342612,-28.990305,15.647694
+[ FAIL ] dsp_adaa_clipper_alias_reduction_table (2 failed, 22 passed)

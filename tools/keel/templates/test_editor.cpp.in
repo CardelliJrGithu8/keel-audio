@@ -1,0 +1,96 @@
+// {{DISPLAY}}'s editor follows the host: automation that reaches the plug-in only through its audio
+// thread moves the bound control the next time the editor polls. Neither the model nor the editor has
+// code for it - processor::Instance publishes the parameter snapshot after every block and flush, and
+// Editor::poll hears it (Keel's ADR-0007) - so this test is here to say so, not to be kept true by
+// hand. Nothing in it publishes.
+
+#include <{{SNAKE}}/{{SNAKE}}.hpp>
+#include <{{SNAKE}}/{{SNAKE}}_editor.hpp>
+
+#include <keel/params/spec.hpp>
+#include <keel/params/table.hpp>
+#include <keel/processor/testing/host.hpp>
+#include <keel/testing/test.hpp>
+#include <keel/ui/text/font.hpp>
+
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <memory>
+#include <string>
+#if defined(_WIN32)
+#include <process.h>
+#endif
+
+using namespace keel;
+
+namespace {
+
+/// APPDATA pointed at a folder of the test's own while it lives: the preset bar's user folder is
+/// made there, and nobody's own presets are read or written.
+struct OwnUserData {
+#if defined(_WIN32)
+    std::filesystem::path path;
+    std::wstring previous;
+    bool had = false;
+    OwnUserData() {
+        std::error_code ec;
+        path = std::filesystem::temp_directory_path(ec) / ("keel-{{KEBAB}}-editor-test-" + std::to_string(_getpid()));
+        std::filesystem::create_directories(path, ec);
+        if (const wchar_t* was = _wgetenv(L"APPDATA"); was != nullptr) {
+            previous = was;
+            had = true;
+        }
+        _wputenv_s(L"APPDATA", path.c_str());
+    }
+    ~OwnUserData() {
+        _wputenv_s(L"APPDATA", had ? previous.c_str() : L"");
+        std::error_code ec;
+        std::filesystem::remove_all(path, ec);
+    }
+#else
+    OwnUserData() = default;
+#endif
+    OwnUserData(const OwnUserData&) = delete;
+    OwnUserData& operator=(const OwnUserData&) = delete;
+};
+
+} // namespace
+
+KEEL_TEST({{SNAKE}}_editor_shows_what_host_automation_set) {
+    const OwnUserData userData;
+    const base::NonRealtime nrt;
+    processor::HostLink link;
+    processor::testing::Host host(nrt, processor::Instance::create<{{NAMESPACE}}::{{NAME}}>(nrt, link));
+    KEEL_REQUIRE(host.configure(48000.0, 256).ok());
+    auto fonts = ui::text::FontLibrary::create(nrt);
+    KEEL_REQUIRE(fonts.ok());
+    std::unique_ptr<ui::Editor> owned = ui::makeEditor<{{NAMESPACE}}::{{NAME}}Editor>(nrt, host.instance(), *fonts.value());
+    auto& editor = static_cast<{{NAMESPACE}}::{{NAME}}Editor&>(*owned);
+    KEEL_REQUIRE(editor.knobCount() > 0);
+
+    // The first knob is bound to the first parameter that is not hidden.
+    const params::Table& table = host.instance().parameters();
+    std::uint32_t param = 0;
+    while (param < table.size() && (table.at(param).flags & params::Hidden) != 0u) {
+        ++param;
+    }
+    KEEL_REQUIRE(param < table.size());
+    const float before = editor.knob(0)->value();
+    const float wanted = before < 0.5f ? 0.875f : 0.125f; // well away from where it is
+
+    // The host automates it inside an ordinary block - no Control call - and the window's timer polls.
+    host.pushAutomation(0, param, table.at(param).mapping.toPlain(wanted));
+    KEEL_REQUIRE(host.process(256, 0) != processor::ProcessStatus::Error);
+    editor.poll();
+    const float stored = host.instance().values().getNormalized(param);
+    const float shown = editor.knob(0)->value();
+    std::printf("    automation of %s: the knob showed %.3f, the store holds %.3f and the knob shows %.3f\n",
+                table.at(param).name, static_cast<double>(before), static_cast<double>(stored),
+                static_cast<double>(shown));
+    KEEL_CHECK(stored != before);
+    KEEL_CHECK_NEAR(shown, stored, 1e-6f);
+    // A value the host set is not the person's edit: nothing goes back to the host, nothing is dirty.
+    KEEL_CHECK_EQ(host.instance().bridge().pendingEdits(), 0u);
+    KEEL_CHECK_FALSE(host.instance().bridge().dirty());
+}

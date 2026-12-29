@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.28)
+project(keel_curve_shaper_example LANGUAGES C CXX)
+find_package(Keel CONFIG REQUIRED)
+keel_configure_project()
+add_executable(keel-curve-shaper main.cpp)
+target_link_libraries(keel-curve-shaper PRIVATE keel::dsp keel::audiofile keel::render)
+keel_target_defaults(keel-curve-shaper)

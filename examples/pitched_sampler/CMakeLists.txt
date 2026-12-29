@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.28)
+project(keel_pitched_sampler_example LANGUAGES C CXX)
+find_package(Keel CONFIG REQUIRED)
+keel_configure_project()
+add_executable(keel-pitched-sampler main.cpp)
+target_link_libraries(keel-pitched-sampler PRIVATE keel::sampler keel::render)
+keel_target_defaults(keel-pitched-sampler)

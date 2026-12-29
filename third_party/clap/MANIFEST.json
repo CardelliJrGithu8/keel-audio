@@ -1,0 +1,29 @@
+{
+  "name": "clap",
+  "version": "1.2.10",
+  "upstream": "https://github.com/free-audio/clap",
+  "source": "https://github.com/free-audio/clap/archive/refs/tags/1.2.10.tar.gz",
+  "sha256": "58fdb977c6678859c15d57942378b651399178f49a3a8ecad1813b9f231dc096",
+  "license": "MIT",
+  "license_file": "LICENSE",
+  "ships": true,
+  "used_by": "formats/clap (the adapter) and .clap bundle targets; the C ABI headers only, no helper libraries",
+  "kept": [
+    "include/clap/**",
+    "LICENSE"
+  ],
+  "removed": [
+    "CMakeLists.txt",
+    "CMakePresets.json",
+    "ChangeLog.md",
+    "Contributors.md",
+    "README.md",
+    "artwork",
+    "clap.pc.in",
+    "cmake",
+    "conventions",
+    "src"
+  ],
+  "patches": [],
+  "vendored": "2026-09-04"
+}

@@ -1,0 +1,17 @@
+{
+  "model": "{{MODEL}}",
+  "sampleRate": 48000,
+  "maxFrames": 512,
+  "layout": "stereo",
+  "duration": 1.0,
+  "blocks": {"kind": "sequence", "sizes": [1, 7, 64, 0, 257, 512]},
+  "notes": [
+    {"at": 0.05, "on": 60, "velocity": 0.8},
+    {"at": 0.15, "on": 67, "velocity": 0.6},
+    {"at": 0.55, "off": 60},
+    {"at": 0.65, "off": 67}
+  ],
+  "automation": [
+    {"param": "{{SNAKE}}.level", "points": [[0.0, -12.0], [0.31, -18.0]]}
+  ]
+}

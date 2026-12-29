@@ -1,0 +1,52 @@
+// {{DISPLAY}}: cost per frame through the processor::Instance (pipeline, lanes and segments
+// included) on noise input, in stereo and mono. Compare runs with `keel bench --compare`.
+
+#include <{{SNAKE}}/{{SNAKE}}.hpp>
+
+#include <keel/bench/bench.hpp>
+#include <keel/processor/instance.hpp>
+#include <keel/processor/testing/host.hpp>
+#include <keel/rt/denormals.hpp>
+
+using namespace keel;
+using {{NAMESPACE}}::{{NAME}};
+
+namespace {
+
+constexpr double kRate = 48000.0;
+constexpr base::Frames kFrames = 512;
+
+struct Rig {
+    base::NonRealtime nrt;
+    processor::HostLink link;
+    processor::testing::Host host;
+
+    explicit Rig(audio::ChannelLayout layout) : host(nrt, processor::Instance::create<{{NAME}}>(nrt, link)) {
+        static_cast<void>(host.configure(kRate, kFrames, layout));
+        audio::View<float> in = host.input();
+        std::uint32_t state = 0x9E3779B9u;
+        for (std::uint32_t c = 0; c < in.numChannels(); ++c) {
+            for (base::Frames f = 0; f < kFrames; ++f) {
+                state = state * 1664525u + 1013904223u;
+                in.data(c)[f] = (static_cast<float>(state >> 8) / 16777216.0f) * 0.5f - 0.25f;
+            }
+        }
+    }
+};
+
+void run(bench::State& state, audio::ChannelLayout layout) {
+    rt::DenormalGuard denormals;
+    Rig rig(layout);
+    base::SamplePosition position = 0;
+    state.setFrames(kFrames).setSampleRate(kRate);
+    state.measure([&]() noexcept {
+        static_cast<void>(rig.host.process(kFrames, position));
+        position += kFrames;
+        bench::doNotOptimize(rig.host.output().data(0)[kFrames - 1]);
+    });
+}
+
+} // namespace
+
+KEEL_BENCH({{SNAKE}}_stereo_512) { run(state, audio::ChannelLayout::stereo()); }
+KEEL_BENCH({{SNAKE}}_mono_512) { run(state, audio::ChannelLayout::mono()); }

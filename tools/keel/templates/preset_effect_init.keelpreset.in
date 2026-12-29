@@ -1,0 +1,22 @@
+{
+  "format": "keel-preset",
+  "formatVersion": 1,
+  "meta": {
+    "name": "Init",
+    "author": "{{VENDOR}}",
+    "description": "The table defaults.",
+    "productId": "{{ID}}",
+    "tags": ["Factory", "Init"]
+  },
+  "modules": {
+    "format": "keel-instance",
+    "formatVersion": 1,
+    "parameters": {
+      "{{SNAKE}}.gain": 0.0,
+      "{{SNAKE}}.tone": 12000.0
+    },
+    "{{STATE}}": {
+      "version": 1
+    }
+  }
+}

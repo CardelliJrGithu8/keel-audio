@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "date": "2026-10-12",
+  "source_pixels_unchanged": true,
+  "assets": [
+    {
+      "file": "knob-graphite-v1.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "sha256": "1b6049d885da026172286b35692e518e6f5d1a429f222d319b440452b22df742",
+      "crop_pixels": [
+        144,
+        138,
+        968,
+        968
+      ],
+      "crop_normalized": [
+        0.11483253588516747,
+        0.11004784688995216,
+        0.7719298245614035,
+        0.7719298245614035
+      ],
+      "runtime_side": 256
+    },
+    {
+      "file": "knob-ivory-v1.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "sha256": "944ccc3a00e53916f0660ec5cd4d9a2f31b77b49b1e18e75c5a54cfe0b7fd6bd",
+      "crop_pixels": [
+        115,
+        108,
+        1024,
+        1024
+      ],
+      "crop_normalized": [
+        0.09170653907496013,
+        0.0861244019138756,
+        0.8165869218500797,
+        0.8165869218500797
+      ],
+      "runtime_side": 256
+    },
+    {
+      "file": "knob-teal-v1.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "transparent": true,
+      "sha256": "45f71e9a87f31b2499660a54906c7bdd4f12d8f619d715decfaf17ff101c08f3",
+      "crop_pixels": [
+        121,
+        121,
+        1010,
+        1010
+      ],
+      "crop_normalized": [
+        0.09649122807017543,
+        0.09649122807017543,
+        0.8054226475279107,
+        0.8054226475279107
+      ],
+      "runtime_side": 256
+    },
+    {
+      "file": "panel-graphite-v1.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "transparent": false,
+      "sha256": "bd60f4b4285cee05395f5e71861579275311a044b35b415889d8dc56b9811dcb",
+      "crop_pixels": [
+        0,
+        0,
+        1254,
+        1254
+      ],
+      "crop_normalized": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "runtime_side": 256
+    }
+  ]
+}

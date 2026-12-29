@@ -1,0 +1,21 @@
+{
+  "name": "inter",
+  "version": "4.1",
+  "upstream": "https://github.com/rsms/inter",
+  "source": "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+  "sha256": "9883fdd4a49d4fb66bd8177ba6625ef9a64aa45899767dde3d36aa425756b11e",
+  "license": "SIL Open Font License 1.1",
+  "license_file": "LICENSE.txt",
+  "ships": true,
+  "used_by": "keel/ui/text default face (embedded into the binary by scripts/embed_binary.py); products may ship their own fonts",
+  "kept": [
+    "InterVariable.ttf (the variable font: weight and optical-size axes)",
+    "LICENSE.txt"
+  ],
+  "removed": [
+    "static instances, italics, web fonts, help"
+  ],
+  "added": [],
+  "patches": [],
+  "vendored": "2026-09-04"
+}
